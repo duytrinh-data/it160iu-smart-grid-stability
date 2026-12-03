@@ -14,7 +14,7 @@ A leakage-safe, schema-safe, reproducible **Java 17 + Weka 3.8.6** data mining p
 | **Presentation Slides (PPTX)** | [`IT160IU_Group_Presentation.pptx`](IT160IU_Group_Presentation.pptx) | 20 slides, IBM Carbon Light, EN + `[VI cue]` speaker notes |
 | **Presentation Slides (PDF)** | [`reports/IT160IU_Group_Presentation.pdf`](reports/IT160IU_Group_Presentation.pdf) | 20-page exported defense PDF |
 | **Speaker Split & Rehearsal Guide** | [`reports/PRESENTATION_PREP.md`](reports/PRESENTATION_PREP.md) | 7–7–6 live split + 1-min live CLI demo script |
-| **Technical Report (13 A4 Pages)** | [`reports/report.pdf`](reports/report.pdf) | Full Steps 1–4 methodology, metrics & Appendix A |
+| **Technical Report (13 A4 Pages)** | [`reports/report.pdf`](reports/report.pdf) | Official template Sections 1–7, Appendix A & Submission Checklist |
 | **Turnkey Submission Package** | [`submission/ITDSIU24015-ITDSIU24001-ITDSIU24013-ITDSIU23025_TrinhDinhDuy-HuynhQuocAn-BuiTuanDat-LeHoangNgocTrien/`](submission/ITDSIU24015-ITDSIU24001-ITDSIU24013-ITDSIU23025_TrinhDinhDuy-HuynhQuocAn-BuiTuanDat-LeHoangNgocTrien/) | Self-contained Java + bundled Weka jars + datasets + models |
 
 ---

@@ -10,7 +10,7 @@ submission/ITDSIU24015-ITDSIU24001-ITDSIU24013-ITDSIU23025_TrinhDinhDuy-HuynhQuo
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
 | 1 | Folder named per memberIDs_Names rule | DONE | 4 student IDs + 4 full names (TrinhDinhDuy-HuynhQuocAn-BuiTuanDat-LeHoangNgocTrien). Old legacy-named folder and zip removed. |
-| 2 | report.pdf with all 4 parts + appendix | DONE | `report.pdf` (13 A4 pages): Introduction / Body (Steps 1–4) / Conclusions & Limitations / References + Appendix A (reproducibility & CLI). |
+| 2 | report.pdf matching official 1–7 + Appendix + Checklist template | DONE | `report.pdf` (13 A4 pages): Title Block / Abstract / 1. Introduction / 2. Data Pre-Processing / 3. Classification/Prediction Algorithm / 4. Improvement of Results / 5. Model Evaluation / 6. Conclusions / 7. References / Appendix + Submission Checklist. |
 | 3 | Code runs end-to-end on a clean machine | DONE (tested) | `run.bat` / `run.sh` compile + preprocess + train/eval DECISIONTREE & RANDOMFOREST + predict (12-feature holdout) + cluster + seqmine; reproduces 86.1125% CV and 92.75% holdout. Requires Java 17+; Weka + companion jars bundled in `code/lib/`. |
 | 4 | Dataset bundled in code/ | DONE | `code/datasets/`: raw `Data_for_UCI_named.csv`, `grid_stability_clean.arff` (+ clean CSV), `grid_stability_train.arff`, `grid_stability_test.arff`. |
 | 5 | Binary models named by method | DONE | `code/models/DECISIONTREE`, `code/models/RANDOMFOREST` (verified Phase A bundles `[Classifier, header]`); `train` regenerates them. |
