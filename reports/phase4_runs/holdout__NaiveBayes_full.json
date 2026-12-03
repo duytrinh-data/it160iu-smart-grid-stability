@@ -1,0 +1,40 @@
+{
+  "mode": "predict",
+  "modelPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\models\\holdout\\NaiveBayes_full",
+  "testPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\data\\clean\\grid_stability_test.arff",
+  "rows": 2000,
+  "classCounts": {
+    "stable": 724,
+    "unstable": 1276
+  },
+  "schemaChecked": true,
+  "loadMs": 86,
+  "predictMs": 20,
+  "msPer1k": 10,
+  "accuracyPct": 84.45,
+  "kappa": 0.648112,
+  "mae": 0.291642,
+  "rmse": 0.348835,
+  "weightedPrecision": 0.84574,
+  "weightedRecall": 0.8445,
+  "weightedF1": 0.840028,
+  "weightedRocAuc": 0.920969,
+  "perClass": {
+    "stable": {
+      "precision": 0.856649,
+      "recall": 0.685083,
+      "f1": 0.76132,
+      "rocAuc": 0.920969
+    },
+    "unstable": {
+      "precision": 0.83955,
+      "recall": 0.934953,
+      "f1": 0.884687,
+      "rocAuc": 0.920969
+    }
+  },
+  "confusionMatrix": [
+    [496, 228],
+    [83, 1193]
+  ]
+}

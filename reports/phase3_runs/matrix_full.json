@@ -1,0 +1,1109 @@
+{
+  "protocol": {
+    "folds": 10,
+    "seed": 1,
+    "population": "canonical train ARFF (8000 rows)",
+    "feature_selection": "--drop-cols on canonical 12-feature train",
+    "holdout": "canonical test ARFF (2000 rows)"
+  },
+  "cells": [
+    {
+      "variant": "no_p",
+      "clf": "rf",
+      "algo": "rf",
+      "options": "-I 100 -S 1",
+      "n_features": 8,
+      "drop_cols": "p1,p2,p3,p4",
+      "accuracyPct": 92.1375,
+      "kappa": 0.828154,
+      "rocAuc": 0.978419,
+      "weightedF1": 0.920977,
+      "weightedPrecision": 0.921083,
+      "weightedRecall": 0.921375,
+      "mae": 0.162699,
+      "rmse": 0.250538,
+      "recall_stable": 0.869475,
+      "recall_unstable": 0.950823,
+      "confusionMatrix": [
+        [
+          2518,
+          378
+        ],
+        [
+          251,
+          4853
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.909354,
+          "recall": 0.869475,
+          "f1": 0.888967,
+          "rocAuc": 0.978419
+        },
+        "unstable": {
+          "precision": 0.927738,
+          "recall": 0.950823,
+          "f1": 0.939139,
+          "rocAuc": 0.978419
+        }
+      },
+      "cvMs": 16207,
+      "fitMs": 1872,
+      "scoreMs": 650,
+      "holdoutAccuracyPct": 92.75,
+      "holdoutKappa": 0.841958,
+      "predictMs": 106,
+      "loadMs": 275,
+      "holdoutConfusionMatrix": [
+        [
+          640,
+          84
+        ],
+        [
+          61,
+          1215
+        ]
+      ],
+      "json": "no_p__rf.json",
+      "model": "models\\matrix\\no_p__rf"
+    },
+    {
+      "variant": "no_p1",
+      "clf": "rf",
+      "algo": "rf",
+      "options": "-I 100 -S 1",
+      "n_features": 11,
+      "drop_cols": "p1",
+      "accuracyPct": 91.6375,
+      "kappa": 0.817143,
+      "rocAuc": 0.978101,
+      "weightedF1": 0.91593,
+      "weightedPrecision": 0.916035,
+      "weightedRecall": 0.916375,
+      "mae": 0.181927,
+      "rmse": 0.259952,
+      "recall_stable": 0.861533,
+      "recall_unstable": 0.947492,
+      "confusionMatrix": [
+        [
+          2495,
+          401
+        ],
+        [
+          268,
+          4836
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.903004,
+          "recall": 0.861533,
+          "f1": 0.881781,
+          "rocAuc": 0.978101
+        },
+        "unstable": {
+          "precision": 0.923429,
+          "recall": 0.947492,
+          "f1": 0.935306,
+          "rocAuc": 0.978101
+        }
+      },
+      "cvMs": 17765,
+      "fitMs": 1982,
+      "scoreMs": 309,
+      "holdoutAccuracyPct": 92.45,
+      "holdoutKappa": 0.834921,
+      "predictMs": 137,
+      "loadMs": 254,
+      "holdoutConfusionMatrix": [
+        [
+          632,
+          92
+        ],
+        [
+          59,
+          1217
+        ]
+      ],
+      "json": "no_p1__rf.json",
+      "model": "models\\matrix\\no_p1__rf"
+    },
+    {
+      "variant": "full",
+      "clf": "rf",
+      "algo": "rf",
+      "options": "-I 100 -S 1",
+      "n_features": 12,
+      "drop_cols": "",
+      "accuracyPct": 91.5125,
+      "kappa": 0.814073,
+      "rocAuc": 0.977615,
+      "weightedF1": 0.914585,
+      "weightedPrecision": 0.914814,
+      "weightedRecall": 0.915125,
+      "mae": 0.188115,
+      "rmse": 0.263692,
+      "recall_stable": 0.855663,
+      "recall_unstable": 0.948864,
+      "confusionMatrix": [
+        [
+          2478,
+          418
+        ],
+        [
+          261,
+          4843
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.90471,
+          "recall": 0.855663,
+          "f1": 0.879503,
+          "rocAuc": 0.977615
+        },
+        "unstable": {
+          "precision": 0.920547,
+          "recall": 0.948864,
+          "f1": 0.934491,
+          "rocAuc": 0.977615
+        }
+      },
+      "cvMs": 19893,
+      "fitMs": 2148,
+      "scoreMs": 484,
+      "holdoutAccuracyPct": 91.8,
+      "holdoutKappa": 0.820438,
+      "predictMs": 162,
+      "loadMs": 262,
+      "holdoutConfusionMatrix": [
+        [
+          623,
+          101
+        ],
+        [
+          63,
+          1213
+        ]
+      ],
+      "json": "full__rf.json",
+      "model": "models\\matrix\\full__rf"
+    },
+    {
+      "variant": "no_p",
+      "clf": "ibk_K5",
+      "algo": "ibk",
+      "options": "-K 5",
+      "n_features": 8,
+      "drop_cols": "p1,p2,p3,p4",
+      "accuracyPct": 89.225,
+      "kappa": 0.761165,
+      "rocAuc": 0.956684,
+      "weightedF1": 0.89078,
+      "weightedPrecision": 0.892326,
+      "weightedRecall": 0.89225,
+      "mae": 0.164469,
+      "rmse": 0.280643,
+      "recall_stable": 0.797307,
+      "recall_unstable": 0.946121,
+      "confusionMatrix": [
+        [
+          2309,
+          587
+        ],
+        [
+          275,
+          4829
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.893576,
+          "recall": 0.797307,
+          "f1": 0.842701,
+          "rocAuc": 0.956684
+        },
+        "unstable": {
+          "precision": 0.891617,
+          "recall": 0.946121,
+          "f1": 0.918061,
+          "rocAuc": 0.956684
+        }
+      },
+      "cvMs": 2760,
+      "fitMs": 4,
+      "scoreMs": 2832,
+      "holdoutAccuracyPct": 89.95,
+      "holdoutKappa": 0.777303,
+      "predictMs": 833,
+      "loadMs": 158,
+      "holdoutConfusionMatrix": [
+        [
+          585,
+          139
+        ],
+        [
+          62,
+          1214
+        ]
+      ],
+      "json": "no_p__ibk_K5.json",
+      "model": "models\\matrix\\no_p__ibk_K5"
+    },
+    {
+      "variant": "no_p",
+      "clf": "j48",
+      "algo": "j48",
+      "options": "",
+      "n_features": 8,
+      "drop_cols": "p1,p2,p3,p4",
+      "accuracyPct": 87.025,
+      "kappa": 0.718514,
+      "rocAuc": 0.865379,
+      "weightedF1": 0.870112,
+      "weightedPrecision": 0.869997,
+      "weightedRecall": 0.87025,
+      "mae": 0.146674,
+      "rmse": 0.346441,
+      "recall_stable": 0.815953,
+      "recall_unstable": 0.901058,
+      "confusionMatrix": [
+        [
+          2363,
+          533
+        ],
+        [
+          505,
+          4599
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.823919,
+          "recall": 0.815953,
+          "f1": 0.819917,
+          "rocAuc": 0.865379
+        },
+        "unstable": {
+          "precision": 0.896142,
+          "recall": 0.901058,
+          "f1": 0.898593,
+          "rocAuc": 0.865379
+        }
+      },
+      "cvMs": 1321,
+      "fitMs": 90,
+      "scoreMs": 4,
+      "holdoutAccuracyPct": 86.9,
+      "holdoutKappa": 0.71452,
+      "predictMs": 14,
+      "loadMs": 141,
+      "holdoutConfusionMatrix": [
+        [
+          582,
+          142
+        ],
+        [
+          120,
+          1156
+        ]
+      ],
+      "json": "no_p__j48.json",
+      "model": "models\\matrix\\no_p__j48"
+    },
+    {
+      "variant": "no_p1",
+      "clf": "j48",
+      "algo": "j48",
+      "options": "",
+      "n_features": 11,
+      "drop_cols": "p1",
+      "accuracyPct": 86.4,
+      "kappa": 0.705043,
+      "rocAuc": 0.855578,
+      "weightedF1": 0.863877,
+      "weightedPrecision": 0.86377,
+      "weightedRecall": 0.864,
+      "mae": 0.14974,
+      "rmse": 0.355193,
+      "recall_stable": 0.808011,
+      "recall_unstable": 0.895768,
+      "confusionMatrix": [
+        [
+          2340,
+          556
+        ],
+        [
+          532,
+          4572
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.814763,
+          "recall": 0.808011,
+          "f1": 0.811373,
+          "rocAuc": 0.855578
+        },
+        "unstable": {
+          "precision": 0.891576,
+          "recall": 0.895768,
+          "f1": 0.893667,
+          "rocAuc": 0.855578
+        }
+      },
+      "cvMs": 1594,
+      "fitMs": 124,
+      "scoreMs": 7,
+      "holdoutAccuracyPct": 86.45,
+      "holdoutKappa": 0.704979,
+      "predictMs": 16,
+      "loadMs": 143,
+      "holdoutConfusionMatrix": [
+        [
+          579,
+          145
+        ],
+        [
+          126,
+          1150
+        ]
+      ],
+      "json": "no_p1__j48.json",
+      "model": "models\\matrix\\no_p1__j48"
+    },
+    {
+      "variant": "no_p",
+      "clf": "j48_M10",
+      "algo": "j48",
+      "options": "-M 10",
+      "n_features": 8,
+      "drop_cols": "p1,p2,p3,p4",
+      "accuracyPct": 86.2625,
+      "kappa": 0.702306,
+      "rocAuc": 0.911428,
+      "weightedF1": 0.862558,
+      "weightedPrecision": 0.862496,
+      "weightedRecall": 0.862625,
+      "mae": 0.1706,
+      "rmse": 0.330821,
+      "recall_stable": 0.808011,
+      "recall_unstable": 0.893613,
+      "confusionMatrix": [
+        [
+          2340,
+          556
+        ],
+        [
+          543,
+          4561
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.811655,
+          "recall": 0.808011,
+          "f1": 0.809829,
+          "rocAuc": 0.911428
+        },
+        "unstable": {
+          "precision": 0.891343,
+          "recall": 0.893613,
+          "f1": 0.892476,
+          "rocAuc": 0.911428
+        }
+      },
+      "cvMs": 1198,
+      "fitMs": 83,
+      "scoreMs": 6,
+      "holdoutAccuracyPct": 86.6,
+      "holdoutKappa": 0.707278,
+      "predictMs": 15,
+      "loadMs": 123,
+      "holdoutConfusionMatrix": [
+        [
+          575,
+          149
+        ],
+        [
+          119,
+          1157
+        ]
+      ],
+      "json": "no_p__j48_M10.json",
+      "model": "models\\matrix\\no_p__j48_M10"
+    },
+    {
+      "variant": "full",
+      "clf": "j48_M10",
+      "algo": "j48",
+      "options": "-M 10",
+      "n_features": 12,
+      "drop_cols": "",
+      "accuracyPct": 86.1875,
+      "kappa": 0.700815,
+      "rocAuc": 0.910427,
+      "weightedF1": 0.861839,
+      "weightedPrecision": 0.861804,
+      "weightedRecall": 0.861875,
+      "mae": 0.170734,
+      "rmse": 0.331885,
+      "recall_stable": 0.808011,
+      "recall_unstable": 0.892437,
+      "confusionMatrix": [
+        [
+          2340,
+          556
+        ],
+        [
+          549,
+          4555
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.809969,
+          "recall": 0.808011,
+          "f1": 0.808989,
+          "rocAuc": 0.910427
+        },
+        "unstable": {
+          "precision": 0.891215,
+          "recall": 0.892437,
+          "f1": 0.891826,
+          "rocAuc": 0.910427
+        }
+      },
+      "cvMs": 1622,
+      "fitMs": 126,
+      "scoreMs": 5,
+      "holdoutAccuracyPct": 86.25,
+      "holdoutKappa": 0.699904,
+      "predictMs": 10,
+      "loadMs": 112,
+      "holdoutConfusionMatrix": [
+        [
+          573,
+          151
+        ],
+        [
+          124,
+          1152
+        ]
+      ],
+      "json": "full__j48_M10.json",
+      "model": "models\\matrix\\full__j48_M10"
+    },
+    {
+      "variant": "no_p1",
+      "clf": "j48_M10",
+      "algo": "j48",
+      "options": "-M 10",
+      "n_features": 11,
+      "drop_cols": "p1",
+      "accuracyPct": 86.1875,
+      "kappa": 0.700681,
+      "rocAuc": 0.910722,
+      "weightedF1": 0.861807,
+      "weightedPrecision": 0.861745,
+      "weightedRecall": 0.861875,
+      "mae": 0.170751,
+      "rmse": 0.331623,
+      "recall_stable": 0.806975,
+      "recall_unstable": 0.893025,
+      "confusionMatrix": [
+        [
+          2337,
+          559
+        ],
+        [
+          546,
+          4558
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.810614,
+          "recall": 0.806975,
+          "f1": 0.80879,
+          "rocAuc": 0.910722
+        },
+        "unstable": {
+          "precision": 0.890756,
+          "recall": 0.893025,
+          "f1": 0.891889,
+          "rocAuc": 0.910722
+        }
+      },
+      "cvMs": 1518,
+      "fitMs": 122,
+      "scoreMs": 3,
+      "holdoutAccuracyPct": 86.3,
+      "holdoutKappa": 0.700724,
+      "predictMs": 16,
+      "loadMs": 130,
+      "holdoutConfusionMatrix": [
+        [
+          572,
+          152
+        ],
+        [
+          122,
+          1154
+        ]
+      ],
+      "json": "no_p1__j48_M10.json",
+      "model": "models\\matrix\\no_p1__j48_M10"
+    },
+    {
+      "variant": "full",
+      "clf": "j48",
+      "algo": "j48",
+      "options": "",
+      "n_features": 12,
+      "drop_cols": "",
+      "accuracyPct": 86.1125,
+      "kappa": 0.698605,
+      "rocAuc": 0.853165,
+      "weightedF1": 0.860951,
+      "weightedPrecision": 0.860808,
+      "weightedRecall": 0.861125,
+      "mae": 0.151657,
+      "rmse": 0.358587,
+      "recall_stable": 0.802486,
+      "recall_unstable": 0.894397,
+      "confusionMatrix": [
+        [
+          2324,
+          572
+        ],
+        [
+          539,
+          4565
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.811736,
+          "recall": 0.802486,
+          "f1": 0.807085,
+          "rocAuc": 0.853165
+        },
+        "unstable": {
+          "precision": 0.888651,
+          "recall": 0.894397,
+          "f1": 0.891515,
+          "rocAuc": 0.853165
+        }
+      },
+      "cvMs": 1716,
+      "fitMs": 126,
+      "scoreMs": 2,
+      "holdoutAccuracyPct": 86.5,
+      "holdoutKappa": 0.706333,
+      "predictMs": 15,
+      "loadMs": 121,
+      "holdoutConfusionMatrix": [
+        [
+          581,
+          143
+        ],
+        [
+          127,
+          1149
+        ]
+      ],
+      "json": "full__j48.json",
+      "model": "models\\matrix\\full__j48"
+    },
+    {
+      "variant": "no_p1",
+      "clf": "ibk_K5",
+      "algo": "ibk",
+      "options": "-K 5",
+      "n_features": 11,
+      "drop_cols": "p1",
+      "accuracyPct": 84.9875,
+      "kappa": 0.662253,
+      "rocAuc": 0.921903,
+      "weightedF1": 0.846244,
+      "weightedPrecision": 0.850287,
+      "weightedRecall": 0.849875,
+      "mae": 0.213766,
+      "rmse": 0.326267,
+      "recall_stable": 0.705456,
+      "recall_unstable": 0.931818,
+      "confusionMatrix": [
+        [
+          2043,
+          853
+        ],
+        [
+          348,
+          4756
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.854454,
+          "recall": 0.705456,
+          "f1": 0.772839,
+          "rocAuc": 0.921903
+        },
+        "unstable": {
+          "precision": 0.847923,
+          "recall": 0.931818,
+          "f1": 0.887893,
+          "rocAuc": 0.921903
+        }
+      },
+      "cvMs": 3568,
+      "fitMs": 3,
+      "scoreMs": 4208,
+      "holdoutAccuracyPct": 85.8,
+      "holdoutKappa": 0.679363,
+      "predictMs": 1058,
+      "loadMs": 161,
+      "holdoutConfusionMatrix": [
+        [
+          513,
+          211
+        ],
+        [
+          73,
+          1203
+        ]
+      ],
+      "json": "no_p1__ibk_K5.json",
+      "model": "models\\matrix\\no_p1__ibk_K5"
+    },
+    {
+      "variant": "full",
+      "clf": "ibk_K5",
+      "algo": "ibk",
+      "options": "-K 5",
+      "n_features": 12,
+      "drop_cols": "",
+      "accuracyPct": 84.3875,
+      "kappa": 0.647935,
+      "rocAuc": 0.918137,
+      "weightedF1": 0.839818,
+      "weightedPrecision": 0.844342,
+      "weightedRecall": 0.843875,
+      "mae": 0.217616,
+      "rmse": 0.330167,
+      "recall_stable": 0.691989,
+      "recall_unstable": 0.930055,
+      "confusionMatrix": [
+        [
+          2004,
+          892
+        ],
+        [
+          357,
+          4747
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.848793,
+          "recall": 0.691989,
+          "f1": 0.762412,
+          "rocAuc": 0.918137
+        },
+        "unstable": {
+          "precision": 0.841816,
+          "recall": 0.930055,
+          "f1": 0.883738,
+          "rocAuc": 0.918137
+        }
+      },
+      "cvMs": 5029,
+      "fitMs": 1,
+      "scoreMs": 5640,
+      "holdoutAccuracyPct": 86.35,
+      "holdoutKappa": 0.692453,
+      "predictMs": 1137,
+      "loadMs": 142,
+      "holdoutConfusionMatrix": [
+        [
+          522,
+          202
+        ],
+        [
+          71,
+          1205
+        ]
+      ],
+      "json": "full__ibk_K5.json",
+      "model": "models\\matrix\\full__ibk_K5"
+    },
+    {
+      "variant": "no_p",
+      "clf": "nb",
+      "algo": "nb",
+      "options": "",
+      "n_features": 8,
+      "drop_cols": "p1,p2,p3,p4",
+      "accuracyPct": 83.1125,
+      "kappa": 0.617935,
+      "rocAuc": 0.915419,
+      "weightedF1": 0.8263,
+      "weightedPrecision": 0.831327,
+      "weightedRecall": 0.831125,
+      "mae": 0.289991,
+      "rmse": 0.350023,
+      "recall_stable": 0.667127,
+      "recall_unstable": 0.924177,
+      "confusionMatrix": [
+        [
+          1932,
+          964
+        ],
+        [
+          387,
+          4717
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.833118,
+          "recall": 0.667127,
+          "f1": 0.74094,
+          "rocAuc": 0.915419
+        },
+        "unstable": {
+          "precision": 0.830312,
+          "recall": 0.924177,
+          "f1": 0.874733,
+          "rocAuc": 0.915419
+        }
+      },
+      "cvMs": 337,
+      "fitMs": 8,
+      "scoreMs": 14,
+      "holdoutAccuracyPct": 84,
+      "holdoutKappa": 0.636908,
+      "predictMs": 21,
+      "loadMs": 100,
+      "holdoutConfusionMatrix": [
+        [
+          487,
+          237
+        ],
+        [
+          83,
+          1193
+        ]
+      ],
+      "json": "no_p__nb.json",
+      "model": "models\\matrix\\no_p__nb"
+    },
+    {
+      "variant": "no_p1",
+      "clf": "nb",
+      "algo": "nb",
+      "options": "",
+      "n_features": 11,
+      "drop_cols": "p1",
+      "accuracyPct": 83,
+      "kappa": 0.615419,
+      "rocAuc": 0.915024,
+      "weightedF1": 0.825154,
+      "weightedPrecision": 0.830105,
+      "weightedRecall": 0.83,
+      "mae": 0.290073,
+      "rmse": 0.350248,
+      "recall_stable": 0.665746,
+      "recall_unstable": 0.923197,
+      "confusionMatrix": [
+        [
+          1928,
+          968
+        ],
+        [
+          392,
+          4712
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.831034,
+          "recall": 0.665746,
+          "f1": 0.739264,
+          "rocAuc": 0.915024
+        },
+        "unstable": {
+          "precision": 0.829577,
+          "recall": 0.923197,
+          "f1": 0.873887,
+          "rocAuc": 0.915024
+        }
+      },
+      "cvMs": 471,
+      "fitMs": 14,
+      "scoreMs": 23,
+      "holdoutAccuracyPct": 84.1,
+      "holdoutKappa": 0.639629,
+      "predictMs": 24,
+      "loadMs": 127,
+      "holdoutConfusionMatrix": [
+        [
+          490,
+          234
+        ],
+        [
+          84,
+          1192
+        ]
+      ],
+      "json": "no_p1__nb.json",
+      "model": "models\\matrix\\no_p1__nb"
+    },
+    {
+      "variant": "full",
+      "clf": "nb",
+      "algo": "nb",
+      "options": "",
+      "n_features": 12,
+      "drop_cols": "",
+      "accuracyPct": 82.925,
+      "kappa": 0.613421,
+      "rocAuc": 0.914873,
+      "weightedF1": 0.824275,
+      "weightedPrecision": 0.829448,
+      "weightedRecall": 0.82925,
+      "mae": 0.29009,
+      "rmse": 0.35034,
+      "recall_stable": 0.662983,
+      "recall_unstable": 0.923589,
+      "confusionMatrix": [
+        [
+          1920,
+          976
+        ],
+        [
+          390,
+          4714
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.831169,
+          "recall": 0.662983,
+          "f1": 0.73761,
+          "rocAuc": 0.914873
+        },
+        "unstable": {
+          "precision": 0.828471,
+          "recall": 0.923589,
+          "f1": 0.873448,
+          "rocAuc": 0.914873
+        }
+      },
+      "cvMs": 342,
+      "fitMs": 12,
+      "scoreMs": 14,
+      "holdoutAccuracyPct": 84.45,
+      "holdoutKappa": 0.648112,
+      "predictMs": 25,
+      "loadMs": 111,
+      "holdoutConfusionMatrix": [
+        [
+          496,
+          228
+        ],
+        [
+          83,
+          1193
+        ]
+      ],
+      "json": "full__nb.json",
+      "model": "models\\matrix\\full__nb"
+    },
+    {
+      "variant": "full",
+      "clf": "smo",
+      "algo": "smo",
+      "options": "",
+      "n_features": 12,
+      "drop_cols": "",
+      "accuracyPct": 81.3,
+      "kappa": 0.587144,
+      "rocAuc": 0.787871,
+      "weightedF1": 0.810928,
+      "weightedPrecision": 0.8107,
+      "weightedRecall": 0.813,
+      "mae": 0.187,
+      "rmse": 0.432435,
+      "recall_stable": 0.696823,
+      "recall_unstable": 0.878918,
+      "confusionMatrix": [
+        [
+          2018,
+          878
+        ],
+        [
+          618,
+          4486
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.765554,
+          "recall": 0.696823,
+          "f1": 0.729573,
+          "rocAuc": 0.787871
+        },
+        "unstable": {
+          "precision": 0.836316,
+          "recall": 0.878918,
+          "f1": 0.857088,
+          "rocAuc": 0.787871
+        }
+      },
+      "cvMs": 20400,
+      "fitMs": 2446,
+      "scoreMs": 6,
+      "holdoutAccuracyPct": 82.25,
+      "holdoutKappa": 0.60692,
+      "predictMs": 19,
+      "loadMs": 110,
+      "holdoutConfusionMatrix": [
+        [
+          509,
+          215
+        ],
+        [
+          140,
+          1136
+        ]
+      ],
+      "json": "full__smo.json",
+      "model": "models\\matrix\\full__smo"
+    },
+    {
+      "variant": "no_p1",
+      "clf": "smo",
+      "algo": "smo",
+      "options": "",
+      "n_features": 11,
+      "drop_cols": "p1",
+      "accuracyPct": 81.2875,
+      "kappa": 0.586899,
+      "rocAuc": 0.787773,
+      "weightedF1": 0.81081,
+      "weightedPrecision": 0.810576,
+      "weightedRecall": 0.812875,
+      "mae": 0.187125,
+      "rmse": 0.432579,
+      "recall_stable": 0.696823,
+      "recall_unstable": 0.878723,
+      "confusionMatrix": [
+        [
+          2018,
+          878
+        ],
+        [
+          619,
+          4485
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.765264,
+          "recall": 0.696823,
+          "f1": 0.729442,
+          "rocAuc": 0.787773
+        },
+        "unstable": {
+          "precision": 0.836286,
+          "recall": 0.878723,
+          "f1": 0.856979,
+          "rocAuc": 0.787773
+        }
+      },
+      "cvMs": 19304,
+      "fitMs": 2558,
+      "scoreMs": 11,
+      "holdoutAccuracyPct": 82.2,
+      "holdoutKappa": 0.605933,
+      "predictMs": 20,
+      "loadMs": 144,
+      "holdoutConfusionMatrix": [
+        [
+          509,
+          215
+        ],
+        [
+          141,
+          1135
+        ]
+      ],
+      "json": "no_p1__smo.json",
+      "model": "models\\matrix\\no_p1__smo"
+    },
+    {
+      "variant": "no_p",
+      "clf": "smo",
+      "algo": "smo",
+      "options": "",
+      "n_features": 8,
+      "drop_cols": "p1,p2,p3,p4",
+      "accuracyPct": 81.2625,
+      "kappa": 0.586536,
+      "rocAuc": 0.787726,
+      "weightedF1": 0.810612,
+      "weightedPrecision": 0.810342,
+      "weightedRecall": 0.812625,
+      "mae": 0.187375,
+      "rmse": 0.432868,
+      "recall_stable": 0.697514,
+      "recall_unstable": 0.877939,
+      "confusionMatrix": [
+        [
+          2020,
+          876
+        ],
+        [
+          623,
+          4481
+        ]
+      ],
+      "perClass": {
+        "stable": {
+          "precision": 0.764283,
+          "recall": 0.697514,
+          "f1": 0.729374,
+          "rocAuc": 0.787726
+        },
+        "unstable": {
+          "precision": 0.836476,
+          "recall": 0.877939,
+          "f1": 0.856706,
+          "rocAuc": 0.787726
+        }
+      },
+      "cvMs": 10720,
+      "fitMs": 2676,
+      "scoreMs": 11,
+      "holdoutAccuracyPct": 82.25,
+      "holdoutKappa": 0.60668,
+      "predictMs": 16,
+      "loadMs": 121,
+      "holdoutConfusionMatrix": [
+        [
+          508,
+          216
+        ],
+        [
+          139,
+          1137
+        ]
+      ],
+      "json": "no_p__smo.json",
+      "model": "models\\matrix\\no_p__smo"
+    }
+  ]
+}

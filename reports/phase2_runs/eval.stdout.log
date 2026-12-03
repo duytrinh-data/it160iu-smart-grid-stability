@@ -1,0 +1,25 @@
+=== 10-FOLD CROSS-VALIDATION (seed 1) ===
+
+Correctly Classified Instances        6889               86.1125 %
+Incorrectly Classified Instances      1111               13.8875 %
+Kappa statistic                          0.6986
+Mean absolute error                      0.1517
+Root mean squared error                  0.3586
+Relative absolute error                 32.8317 %
+Root relative squared error             74.6157 %
+Total Number of Instances             8000     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.802    0.106    0.812      0.802    0.807      0.699    0.853     0.750     stable
+                 0.894    0.198    0.889      0.894    0.892      0.699    0.853     0.863     unstable
+Weighted Avg.    0.861    0.164    0.861      0.861    0.861      0.699    0.853     0.822     
+
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+ 2324  572 |    a = stable
+  539 4565 |    b = unstable
+
+cv total time ms (builds + scoring): 1306

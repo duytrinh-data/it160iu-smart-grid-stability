@@ -1,0 +1,46 @@
+{
+  "mode": "eval",
+  "clf": "smo",
+  "clfOptions": "",
+  "trainPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\data\\clean\\grid_stability_train.arff",
+  "folds": 10,
+  "seed": 1,
+  "rows": 8000,
+  "numFeatures": 12,
+  "dropCols": null,
+  "addClusters": 0,
+  "classCounts": {
+    "stable": 2896,
+    "unstable": 5104
+  },
+  "cvMs": 20400,
+  "cvWallMs": 20400,
+  "singleFitMs": 2446,
+  "singleScoreMs": 6,
+  "accuracyPct": 81.3,
+  "kappa": 0.587144,
+  "mae": 0.187,
+  "rmse": 0.432435,
+  "weightedPrecision": 0.8107,
+  "weightedRecall": 0.813,
+  "weightedF1": 0.810928,
+  "weightedRocAuc": 0.787871,
+  "perClass": {
+    "stable": {
+      "precision": 0.765554,
+      "recall": 0.696823,
+      "f1": 0.729573,
+      "rocAuc": 0.787871
+    },
+    "unstable": {
+      "precision": 0.836316,
+      "recall": 0.878918,
+      "f1": 0.857088,
+      "rocAuc": 0.787871
+    }
+  },
+  "confusionMatrix": [
+    [2018, 878],
+    [618, 4486]
+  ]
+}

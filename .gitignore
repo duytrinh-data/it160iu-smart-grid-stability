@@ -1,0 +1,15 @@
+# Python / OS / Office temp
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+~$*.pptx
+~$*.docx
+
+# Redundant archives & intermediate regenerable artifacts
+submission/*.zip
+data/raw/grid.zip
+models/matrix/
+models/holdout/
+reports/slide_figs/

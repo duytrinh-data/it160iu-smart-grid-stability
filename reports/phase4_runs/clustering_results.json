@@ -1,0 +1,457 @@
+{
+  "protocol": {
+    "clusterer": "SimpleKMeans",
+    "init": "k-means++ (-init 1)",
+    "seed": 42,
+    "cv": "10-fold seed 1",
+    "population": "canonical train ARFF (8000 rows)"
+  },
+  "clustering": [
+    {
+      "variant": "full",
+      "k": 2,
+      "seed": 42,
+      "sse": 6960.210967,
+      "clusterSizes": [
+        3988,
+        4012
+      ],
+      "purity": 0.638,
+      "majorityVoteAccuracyPct": 63.8,
+      "clusterMs": 134,
+      "contingency": [
+        {
+          "cluster": 0,
+          "stable": 1390,
+          "unstable": 2598
+        },
+        {
+          "cluster": 1,
+          "stable": 1506,
+          "unstable": 2506
+        }
+      ]
+    },
+    {
+      "variant": "full",
+      "k": 3,
+      "seed": 42,
+      "sse": 6629.800742,
+      "clusterSizes": [
+        2893,
+        2803,
+        2304
+      ],
+      "purity": 0.638,
+      "majorityVoteAccuracyPct": 63.8,
+      "clusterMs": 220,
+      "contingency": [
+        {
+          "cluster": 0,
+          "stable": 1042,
+          "unstable": 1851
+        },
+        {
+          "cluster": 1,
+          "stable": 1029,
+          "unstable": 1774
+        },
+        {
+          "cluster": 2,
+          "stable": 825,
+          "unstable": 1479
+        }
+      ]
+    },
+    {
+      "variant": "full",
+      "k": 4,
+      "seed": 42,
+      "sse": 6392.885878,
+      "clusterSizes": [
+        1896,
+        2069,
+        2001,
+        2034
+      ],
+      "purity": 0.638,
+      "majorityVoteAccuracyPct": 63.8,
+      "clusterMs": 362,
+      "contingency": [
+        {
+          "cluster": 0,
+          "stable": 871,
+          "unstable": 1025
+        },
+        {
+          "cluster": 1,
+          "stable": 975,
+          "unstable": 1094
+        },
+        {
+          "cluster": 2,
+          "stable": 545,
+          "unstable": 1456
+        },
+        {
+          "cluster": 3,
+          "stable": 505,
+          "unstable": 1529
+        }
+      ]
+    },
+    {
+      "variant": "full",
+      "k": 6,
+      "seed": 42,
+      "sse": 6017.55145,
+      "clusterSizes": [
+        1385,
+        1618,
+        1167,
+        1256,
+        1261,
+        1313
+      ],
+      "purity": 0.666125,
+      "majorityVoteAccuracyPct": 66.6125,
+      "clusterMs": 561,
+      "contingency": [
+        {
+          "cluster": 0,
+          "stable": 587,
+          "unstable": 798
+        },
+        {
+          "cluster": 1,
+          "stable": 692,
+          "unstable": 926
+        },
+        {
+          "cluster": 2,
+          "stable": 696,
+          "unstable": 471
+        },
+        {
+          "cluster": 3,
+          "stable": 267,
+          "unstable": 989
+        },
+        {
+          "cluster": 4,
+          "stable": 217,
+          "unstable": 1044
+        },
+        {
+          "cluster": 5,
+          "stable": 437,
+          "unstable": 876
+        }
+      ]
+    },
+    {
+      "variant": "no_p",
+      "k": 2,
+      "seed": 42,
+      "sse": 4823.297551,
+      "clusterSizes": [
+        3982,
+        4018
+      ],
+      "purity": 0.638,
+      "majorityVoteAccuracyPct": 63.8,
+      "clusterMs": 141,
+      "contingency": [
+        {
+          "cluster": 0,
+          "stable": 1054,
+          "unstable": 2928
+        },
+        {
+          "cluster": 1,
+          "stable": 1842,
+          "unstable": 2176
+        }
+      ]
+    },
+    {
+      "variant": "no_p",
+      "k": 3,
+      "seed": 42,
+      "sse": 4511.13532,
+      "clusterSizes": [
+        2888,
+        2478,
+        2634
+      ],
+      "purity": 0.69225,
+      "majorityVoteAccuracyPct": 69.225,
+      "clusterMs": 269,
+      "contingency": [
+        {
+          "cluster": 0,
+          "stable": 625,
+          "unstable": 2263
+        },
+        {
+          "cluster": 1,
+          "stable": 737,
+          "unstable": 1741
+        },
+        {
+          "cluster": 2,
+          "stable": 1534,
+          "unstable": 1100
+        }
+      ]
+    },
+    {
+      "variant": "no_p",
+      "k": 4,
+      "seed": 42,
+      "sse": 4268.292782,
+      "clusterSizes": [
+        1996,
+        1956,
+        2034,
+        2014
+      ],
+      "purity": 0.698,
+      "majorityVoteAccuracyPct": 69.8,
+      "clusterMs": 285,
+      "contingency": [
+        {
+          "cluster": 0,
+          "stable": 462,
+          "unstable": 1534
+        },
+        {
+          "cluster": 1,
+          "stable": 559,
+          "unstable": 1397
+        },
+        {
+          "cluster": 2,
+          "stable": 1257,
+          "unstable": 777
+        },
+        {
+          "cluster": 3,
+          "stable": 618,
+          "unstable": 1396
+        }
+      ]
+    },
+    {
+      "variant": "no_p",
+      "k": 6,
+      "seed": 42,
+      "sse": 3923.468672,
+      "clusterSizes": [
+        1308,
+        1377,
+        1346,
+        1321,
+        1374,
+        1274
+      ],
+      "purity": 0.7015,
+      "majorityVoteAccuracyPct": 70.15,
+      "clusterMs": 273,
+      "contingency": [
+        {
+          "cluster": 0,
+          "stable": 307,
+          "unstable": 1001
+        },
+        {
+          "cluster": 1,
+          "stable": 550,
+          "unstable": 827
+        },
+        {
+          "cluster": 2,
+          "stable": 927,
+          "unstable": 419
+        },
+        {
+          "cluster": 3,
+          "stable": 539,
+          "unstable": 782
+        },
+        {
+          "cluster": 4,
+          "stable": 178,
+          "unstable": 1196
+        },
+        {
+          "cluster": 5,
+          "stable": 395,
+          "unstable": 879
+        }
+      ]
+    }
+  ],
+  "clusterAugmented": [
+    {
+      "variant": "full",
+      "clf": "j48",
+      "k": 2,
+      "accuracyPct": 85.7625,
+      "kappa": 0.690824,
+      "rocAuc": 0.84681,
+      "weightedF1": 0.857402,
+      "cvMs": 2516,
+      "confusionMatrix": [
+        [
+          2306,
+          590
+        ],
+        [
+          549,
+          4555
+        ]
+      ]
+    },
+    {
+      "variant": "full",
+      "clf": "j48",
+      "k": 4,
+      "accuracyPct": 85.925,
+      "kappa": 0.694695,
+      "rocAuc": 0.856925,
+      "weightedF1": 0.859111,
+      "cvMs": 3603,
+      "confusionMatrix": [
+        [
+          2320,
+          576
+        ],
+        [
+          550,
+          4554
+        ]
+      ]
+    },
+    {
+      "variant": "full",
+      "clf": "rf",
+      "k": 2,
+      "accuracyPct": 91.75,
+      "kappa": 0.819234,
+      "rocAuc": 0.978207,
+      "weightedF1": 0.916965,
+      "cvMs": 20502,
+      "confusionMatrix": [
+        [
+          2486,
+          410
+        ],
+        [
+          250,
+          4854
+        ]
+      ]
+    },
+    {
+      "variant": "full",
+      "clf": "rf",
+      "k": 4,
+      "accuracyPct": 91.3625,
+      "kappa": 0.810414,
+      "rocAuc": 0.975594,
+      "weightedF1": 0.912977,
+      "cvMs": 20659,
+      "confusionMatrix": [
+        [
+          2459,
+          437
+        ],
+        [
+          254,
+          4850
+        ]
+      ]
+    },
+    {
+      "variant": "no_p",
+      "clf": "j48",
+      "k": 2,
+      "accuracyPct": 86.775,
+      "kappa": 0.712789,
+      "rocAuc": 0.861546,
+      "weightedF1": 0.867538,
+      "cvMs": 1942,
+      "confusionMatrix": [
+        [
+          2346,
+          550
+        ],
+        [
+          508,
+          4596
+        ]
+      ]
+    },
+    {
+      "variant": "no_p",
+      "clf": "j48",
+      "k": 4,
+      "accuracyPct": 86.9125,
+      "kappa": 0.715839,
+      "rocAuc": 0.867081,
+      "weightedF1": 0.86893,
+      "cvMs": 3043,
+      "confusionMatrix": [
+        [
+          2353,
+          543
+        ],
+        [
+          504,
+          4600
+        ]
+      ]
+    },
+    {
+      "variant": "no_p",
+      "clf": "rf",
+      "k": 2,
+      "accuracyPct": 92.1,
+      "kappa": 0.827477,
+      "rocAuc": 0.97903,
+      "weightedF1": 0.920637,
+      "cvMs": 17525,
+      "confusionMatrix": [
+        [
+          2522,
+          374
+        ],
+        [
+          258,
+          4846
+        ]
+      ]
+    },
+    {
+      "variant": "no_p",
+      "clf": "rf",
+      "k": 4,
+      "accuracyPct": 91.775,
+      "kappa": 0.820515,
+      "rocAuc": 0.977306,
+      "weightedF1": 0.917406,
+      "cvMs": 18092,
+      "confusionMatrix": [
+        [
+          2514,
+          382
+        ],
+        [
+          276,
+          4828
+        ]
+      ]
+    }
+  ]
+}

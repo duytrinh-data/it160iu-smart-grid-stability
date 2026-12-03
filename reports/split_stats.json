@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "frac": 0.8,
+  "clean": {
+    "rows": 10000,
+    "stable": 3620,
+    "unstable": 6380
+  },
+  "train": {
+    "rows": 8000,
+    "stable": 2896,
+    "unstable": 5104
+  },
+  "test": {
+    "rows": 2000,
+    "stable": 724,
+    "unstable": 1276
+  },
+  "train_sha256": "f8dc8852fd8d98d544c97b463501befd767f9a59b47c807e62856c5bd50dc7ba",
+  "test_sha256": "3fb700f427ff33d763ab77674f21945868b0e22298443ac9a8ff217e546a2542",
+  "status": {
+    "train": "verified-unchanged",
+    "test": "verified-unchanged"
+  },
+  "layout": "work"
+}

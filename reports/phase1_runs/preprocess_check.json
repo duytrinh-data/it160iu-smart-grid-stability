@@ -1,0 +1,51 @@
+{
+  "mode": "preprocess",
+  "input": "data/raw/Data_for_UCI_named.csv",
+  "rawRows": 10000,
+  "rawCols": ["tau1", "tau2", "tau3", "tau4", "p1", "p2", "p3", "p4", "g1", "g2", "g3", "g4", "stab", "stabf"],
+  "missingPerCol": {
+    "tau1": 0,
+    "tau2": 0,
+    "tau3": 0,
+    "tau4": 0,
+    "p1": 0,
+    "p2": 0,
+    "p3": 0,
+    "p4": 0,
+    "g1": 0,
+    "g2": 0,
+    "g3": 0,
+    "g4": 0,
+    "stab": 0,
+    "stabf": 0
+  },
+  "missingTotal": 0,
+  "leakageAgreement": 10000,
+  "leakageRows": 10000,
+  "powerBalanceMaxAbs": 5.773159728050814E-15,
+  "droppedCols": ["stab"],
+  "cleanRows": 10000,
+  "cleanCols": ["tau1", "tau2", "tau3", "tau4", "p1", "p2", "p3", "p4", "g1", "g2", "g3", "g4", "stabf"],
+  "classCounts": {
+    "stable": 3620,
+    "unstable": 6380
+  },
+  "cleanArff": "C:/Users/Admin/.gemini/antigravity/brain/ab95d47c-2866-46d2-b8a8-ceb02f58a1c3/scratch/v_clean.arff",
+  "split": {
+    "seed": 42,
+    "testRatio": 0.2,
+    "method": "deterministic per-class stratified shuffle",
+    "trainRows": 8000,
+    "testRows": 2000,
+    "trainClassCounts": {
+      "stable": 2896,
+      "unstable": 5104
+    },
+    "testClassCounts": {
+      "stable": 724,
+      "unstable": 1276
+    },
+    "trainArff": "C:/Users/Admin/.gemini/antigravity/brain/ab95d47c-2866-46d2-b8a8-ceb02f58a1c3/scratch/v_train.arff",
+    "testArff": "C:/Users/Admin/.gemini/antigravity/brain/ab95d47c-2866-46d2-b8a8-ceb02f58a1c3/scratch/v_test.arff"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "seed": 42,
+  "variants": {
+    "full": {
+      "features": [
+        "tau1",
+        "tau2",
+        "tau3",
+        "tau4",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "g1",
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "n_features": 12,
+      "train": {
+        "rows": 8000,
+        "stable": 2896,
+        "unstable": 5104
+      },
+      "test": {
+        "rows": 2000,
+        "stable": 724,
+        "unstable": 1276
+      }
+    },
+    "no_p1": {
+      "features": [
+        "tau1",
+        "tau2",
+        "tau3",
+        "tau4",
+        "p2",
+        "p3",
+        "p4",
+        "g1",
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "n_features": 11,
+      "train": {
+        "rows": 8000,
+        "stable": 2896,
+        "unstable": 5104
+      },
+      "test": {
+        "rows": 2000,
+        "stable": 724,
+        "unstable": 1276
+      }
+    },
+    "no_p": {
+      "features": [
+        "tau1",
+        "tau2",
+        "tau3",
+        "tau4",
+        "g1",
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "n_features": 8,
+      "train": {
+        "rows": 8000,
+        "stable": 2896,
+        "unstable": 5104
+      },
+      "test": {
+        "rows": 2000,
+        "stable": 724,
+        "unstable": 1276
+      }
+    }
+  },
+  "parity": {
+    "train": "matches-canonical",
+    "test": "matches-canonical"
+  }
+}

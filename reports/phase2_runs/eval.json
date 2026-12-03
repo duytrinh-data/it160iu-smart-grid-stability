@@ -1,0 +1,14 @@
+{
+  "mode": "eval",
+  "trainPath": "D:/Duy AI OS/02_HCMIU - Workspace/01_courses/08_Data_Mining/DM_Project_Work/data/clean/grid_stability_train.arff",
+  "folds": 10,
+  "seed": 1,
+  "rows": 8000,
+  "classCounts": {"stable": 2896, "unstable": 5104},
+  "cvMs": 1306,
+  "accuracyPct": 86.112500,
+  "kappa": 0.698605,
+  "perClass": {"stable": {"precision": 0.811736, "recall": 0.802486, "f1": 0.807085}, "unstable": {"precision": 0.888651, "recall": 0.894397, "f1": 0.891515}},
+  "confusionMatrix": [[2324, 572], [539, 4565]],
+  "weka": "3.8.6", "classifier": "weka.classifiers.trees.J48"
+}

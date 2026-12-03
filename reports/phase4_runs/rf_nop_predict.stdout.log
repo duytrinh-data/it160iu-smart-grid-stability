@@ -1,0 +1,26 @@
+=== HOLDOUT TEST (model loaded from binary) ===
+
+Correctly Classified Instances        1855               92.75   %
+Incorrectly Classified Instances       145                7.25   %
+Kappa statistic                          0.842 
+Mean absolute error                      0.1568
+Root mean squared error                  0.2404
+Relative absolute error                 33.9409 %
+Root relative squared error             50.0244 %
+Total Number of Instances             2000     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.884    0.048    0.913      0.884    0.898      0.842    0.984     0.972     stable
+                 0.952    0.116    0.935      0.952    0.944      0.842    0.984     0.991     unstable
+Weighted Avg.    0.928    0.091    0.927      0.928    0.927      0.842    0.984     0.984     
+
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  640   84 |    a = stable
+   61 1215 |    b = unstable
+
+predict time ms: 69
+predictions written: D:\Duy AI OS\02_HCMIU - Workspace\01_courses\08_Data_Mining\DM_Project_Work\reports\phase4_runs\rf_nop_holdout_predictions.csv

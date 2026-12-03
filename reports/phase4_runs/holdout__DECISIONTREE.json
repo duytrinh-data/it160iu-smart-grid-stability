@@ -1,0 +1,40 @@
+{
+  "mode": "predict",
+  "modelPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\models\\holdout\\DECISIONTREE",
+  "testPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\data\\clean\\grid_stability_test.arff",
+  "rows": 2000,
+  "classCounts": {
+    "stable": 724,
+    "unstable": 1276
+  },
+  "schemaChecked": true,
+  "loadMs": 126,
+  "predictMs": 9,
+  "msPer1k": 4.5,
+  "accuracyPct": 86.5,
+  "kappa": 0.706333,
+  "mae": 0.145344,
+  "rmse": 0.351113,
+  "weightedPrecision": 0.86445,
+  "weightedRecall": 0.865,
+  "weightedF1": 0.864666,
+  "weightedRocAuc": 0.866616,
+  "perClass": {
+    "stable": {
+      "precision": 0.820621,
+      "recall": 0.802486,
+      "f1": 0.811453,
+      "rocAuc": 0.866616
+    },
+    "unstable": {
+      "precision": 0.889319,
+      "recall": 0.90047,
+      "f1": 0.89486,
+      "rocAuc": 0.866616
+    }
+  },
+  "confusionMatrix": [
+    [581, 143],
+    [127, 1149]
+  ]
+}

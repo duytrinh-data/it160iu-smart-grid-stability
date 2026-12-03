@@ -1,0 +1,48 @@
+{
+  "mode": "cluster",
+  "dataPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\data\\clean\\grid_stability_train.arff",
+  "k": 2,
+  "seed": 42,
+  "rows": 8000,
+  "droppedCols": ["stabf", "p1", "p2", "p3", "p4"],
+  "featureNames": ["tau1", "tau2", "tau3", "tau4", "g1", "g2", "g3", "g4"],
+  "clusterMs": 141,
+  "sse": 4823.297551,
+  "clusterSizes": [3982, 4018],
+  "centroids": [
+    {
+      "tau1": 5.256483,
+      "tau2": 5.22283,
+      "tau3": 5.382969,
+      "tau4": 5.235031,
+      "g1": 0.530796,
+      "g2": 0.523443,
+      "g3": 0.529276,
+      "g4": 0.760753
+    },
+    {
+      "tau1": 5.267837,
+      "tau2": 5.256456,
+      "tau3": 5.123362,
+      "tau4": 5.22925,
+      "g1": 0.515006,
+      "g2": 0.529323,
+      "g3": 0.524321,
+      "g4": 0.286679
+    }
+  ],
+  "contingency": [
+    {
+      "cluster": 0,
+      "stable": 1054,
+      "unstable": 2928
+    },
+    {
+      "cluster": 1,
+      "stable": 1842,
+      "unstable": 2176
+    }
+  ],
+  "purity": 0.638,
+  "majorityVoteAccuracyPct": 63.8
+}

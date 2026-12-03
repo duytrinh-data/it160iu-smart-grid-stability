@@ -1,0 +1,15 @@
+{
+  "mode": "train",
+  "clf": "rf",
+  "clfOptions": "",
+  "trainPath": "data/clean/variants/no_p_train.arff",
+  "rows": 8000,
+  "classCounts": {"stable": 2896, "unstable": 5104},
+  "modelPath": "models/RANDOMFOREST",
+  "buildMs": 1742,
+  "accuracyPct": 100.000000,
+  "kappa": 1.000000,
+  "perClass": {"stable": {"precision": 1.000000, "recall": 1.000000, "f1": 1.000000}, "unstable": {"precision": 1.000000, "recall": 1.000000, "f1": 1.000000}},
+  "confusionMatrix": [[2896, 0], [0, 5104]],
+  "weka": "3.8.6", "classifier": "rf "
+}

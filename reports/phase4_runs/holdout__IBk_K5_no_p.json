@@ -1,0 +1,40 @@
+{
+  "mode": "predict",
+  "modelPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\models\\holdout\\IBk_K5_no_p",
+  "testPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\data\\clean\\grid_stability_test.arff",
+  "rows": 2000,
+  "classCounts": {
+    "stable": 724,
+    "unstable": 1276
+  },
+  "schemaChecked": true,
+  "loadMs": 172,
+  "predictMs": 925,
+  "msPer1k": 462.5,
+  "accuracyPct": 89.95,
+  "kappa": 0.777303,
+  "mae": 0.156717,
+  "rmse": 0.268367,
+  "weightedPrecision": 0.899766,
+  "weightedRecall": 0.8995,
+  "weightedF1": 0.89815,
+  "weightedRocAuc": 0.965689,
+  "perClass": {
+    "stable": {
+      "precision": 0.904173,
+      "recall": 0.808011,
+      "f1": 0.853392,
+      "rocAuc": 0.965689
+    },
+    "unstable": {
+      "precision": 0.897265,
+      "recall": 0.951411,
+      "f1": 0.923545,
+      "rocAuc": 0.965689
+    }
+  },
+  "confusionMatrix": [
+    [585, 139],
+    [62, 1214]
+  ]
+}

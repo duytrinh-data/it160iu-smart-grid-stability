@@ -1,0 +1,13 @@
+{
+  "mode": "train",
+  "trainPath": "data/clean/grid_stability_train.arff",
+  "rows": 8000,
+  "classCounts": {"stable": 2896, "unstable": 5104},
+  "modelPath": "models/DECISIONTREE",
+  "buildMs": 313,
+  "accuracyPct": 97.625000,
+  "kappa": 0.948506,
+  "perClass": {"stable": {"precision": 0.970445, "recall": 0.963743, "f1": 0.967082}, "unstable": {"precision": 0.979508, "recall": 0.983346, "f1": 0.981424}},
+  "confusionMatrix": [[2791, 105], [85, 5019]],
+  "weka": "3.8.6", "classifier": "weka.classifiers.trees.J48"
+}

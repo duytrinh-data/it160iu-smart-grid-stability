@@ -1,0 +1,203 @@
+{
+  "testRows": 2000,
+  "testFile": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\data\\clean\\grid_stability_test.arff",
+  "models": [
+    {
+      "name": "DECISIONTREE",
+      "algo": "j48",
+      "options": "",
+      "drop_cols": "",
+      "n_features": 12,
+      "accuracyPct": 86.5,
+      "kappa": 0.706333,
+      "errors": 270,
+      "confusionMatrix": [
+        [
+          581,
+          143
+        ],
+        [
+          127,
+          1149
+        ]
+      ],
+      "predictMs": 9,
+      "loadMs": 126,
+      "recall_stable": 0.802486,
+      "recall_unstable": 0.90047
+    },
+    {
+      "name": "J48_no_p",
+      "algo": "j48",
+      "options": "",
+      "drop_cols": "p1,p2,p3,p4",
+      "n_features": 8,
+      "accuracyPct": 86.9,
+      "kappa": 0.71452,
+      "errors": 262,
+      "confusionMatrix": [
+        [
+          582,
+          142
+        ],
+        [
+          120,
+          1156
+        ]
+      ],
+      "predictMs": 16,
+      "loadMs": 163,
+      "recall_stable": 0.803867,
+      "recall_unstable": 0.905956
+    },
+    {
+      "name": "NaiveBayes_full",
+      "algo": "nb",
+      "options": "",
+      "drop_cols": "",
+      "n_features": 12,
+      "accuracyPct": 84.45,
+      "kappa": 0.648112,
+      "errors": 311,
+      "confusionMatrix": [
+        [
+          496,
+          228
+        ],
+        [
+          83,
+          1193
+        ]
+      ],
+      "predictMs": 20,
+      "loadMs": 86,
+      "recall_stable": 0.685083,
+      "recall_unstable": 0.934953
+    },
+    {
+      "name": "NaiveBayes_no_p",
+      "algo": "nb",
+      "options": "",
+      "drop_cols": "p1,p2,p3,p4",
+      "n_features": 8,
+      "accuracyPct": 84,
+      "kappa": 0.636908,
+      "errors": 320,
+      "confusionMatrix": [
+        [
+          487,
+          237
+        ],
+        [
+          83,
+          1193
+        ]
+      ],
+      "predictMs": 25,
+      "loadMs": 134,
+      "recall_stable": 0.672652,
+      "recall_unstable": 0.934953
+    },
+    {
+      "name": "IBk_K5_no_p",
+      "algo": "ibk",
+      "options": "-K 5",
+      "drop_cols": "p1,p2,p3,p4",
+      "n_features": 8,
+      "accuracyPct": 89.95,
+      "kappa": 0.777303,
+      "errors": 201,
+      "confusionMatrix": [
+        [
+          585,
+          139
+        ],
+        [
+          62,
+          1214
+        ]
+      ],
+      "predictMs": 925,
+      "loadMs": 172,
+      "recall_stable": 0.808011,
+      "recall_unstable": 0.951411
+    },
+    {
+      "name": "SMO_no_p",
+      "algo": "smo",
+      "options": "",
+      "drop_cols": "p1,p2,p3,p4",
+      "n_features": 8,
+      "accuracyPct": 82.25,
+      "kappa": 0.60668,
+      "errors": 355,
+      "confusionMatrix": [
+        [
+          508,
+          216
+        ],
+        [
+          139,
+          1137
+        ]
+      ],
+      "predictMs": 16,
+      "loadMs": 125,
+      "recall_stable": 0.701657,
+      "recall_unstable": 0.891066
+    },
+    {
+      "name": "RandomForest_full",
+      "algo": "rf",
+      "options": "-I 100 -S 1",
+      "drop_cols": "",
+      "n_features": 12,
+      "accuracyPct": 91.8,
+      "kappa": 0.820438,
+      "errors": 164,
+      "confusionMatrix": [
+        [
+          623,
+          101
+        ],
+        [
+          63,
+          1213
+        ]
+      ],
+      "predictMs": 221,
+      "loadMs": 283,
+      "recall_stable": 0.860497,
+      "recall_unstable": 0.950627
+    },
+    {
+      "name": "RANDOMFOREST",
+      "algo": "rf",
+      "options": "-I 100 -S 1",
+      "drop_cols": "p1,p2,p3,p4",
+      "n_features": 8,
+      "accuracyPct": 92.75,
+      "kappa": 0.841958,
+      "errors": 145,
+      "confusionMatrix": [
+        [
+          640,
+          84
+        ],
+        [
+          61,
+          1215
+        ]
+      ],
+      "predictMs": 199,
+      "loadMs": 293,
+      "recall_stable": 0.883978,
+      "recall_unstable": 0.952194
+    }
+  ],
+  "errorReduction": {
+    "DECISIONTREE_errors": 270,
+    "RANDOMFOREST_errors": 145,
+    "reductionPct": 46.2963
+  }
+}

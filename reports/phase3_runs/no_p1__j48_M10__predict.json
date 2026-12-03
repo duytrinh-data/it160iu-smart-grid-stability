@@ -1,0 +1,40 @@
+{
+  "mode": "predict",
+  "modelPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\models\\matrix\\no_p1__j48_M10",
+  "testPath": "D:\\Duy AI OS\\02_HCMIU - Workspace\\01_courses\\08_Data_Mining\\DM_Project_Work\\data\\clean\\grid_stability_test.arff",
+  "rows": 2000,
+  "classCounts": {
+    "stable": 724,
+    "unstable": 1276
+  },
+  "schemaChecked": true,
+  "loadMs": 130,
+  "predictMs": 16,
+  "msPer1k": 8,
+  "accuracyPct": 86.3,
+  "kappa": 0.700724,
+  "mae": 0.172817,
+  "rmse": 0.328186,
+  "weightedPrecision": 0.862109,
+  "weightedRecall": 0.863,
+  "weightedF1": 0.862347,
+  "weightedRocAuc": 0.915068,
+  "perClass": {
+    "stable": {
+      "precision": 0.824207,
+      "recall": 0.790055,
+      "f1": 0.80677,
+      "rocAuc": 0.915068
+    },
+    "unstable": {
+      "precision": 0.883614,
+      "recall": 0.904389,
+      "f1": 0.893881,
+      "rocAuc": 0.915068
+    }
+  },
+  "confusionMatrix": [
+    [572, 152],
+    [122, 1154]
+  ]
+}

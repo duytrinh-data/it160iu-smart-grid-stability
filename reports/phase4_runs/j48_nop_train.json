@@ -1,0 +1,15 @@
+{
+  "mode": "train",
+  "clf": "j48",
+  "clfOptions": "",
+  "trainPath": "data/clean/variants/no_p_train.arff",
+  "rows": 8000,
+  "classCounts": {"stable": 2896, "unstable": 5104},
+  "modelPath": "models/DECISIONTREE_NOP",
+  "buildMs": 257,
+  "accuracyPct": 96.962500,
+  "kappa": 0.934216,
+  "perClass": {"stable": {"precision": 0.958838, "recall": 0.957182, "f1": 0.958009}, "unstable": {"precision": 0.975729, "recall": 0.976685, "f1": 0.976207}},
+  "confusionMatrix": [[2772, 124], [119, 4985]],
+  "weka": "3.8.6", "classifier": "j48 "
+}

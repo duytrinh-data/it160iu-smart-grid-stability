@@ -1,0 +1,15 @@
+{
+  "mode": "predict",
+  "clf": "j48",
+  "clfOptions": "",
+  "modelPath": "models/DECISIONTREE_NOP",
+  "testPath": "data/clean/variants/no_p_test.arff",
+  "rows": 2000,
+  "classCounts": {"stable": 724, "unstable": 1276},
+  "predictMs": 6,
+  "accuracyPct": 86.900000,
+  "kappa": 0.714520,
+  "perClass": {"stable": {"precision": 0.829060, "recall": 0.803867, "f1": 0.816269}, "unstable": {"precision": 0.890601, "recall": 0.905956, "f1": 0.898213}},
+  "confusionMatrix": [[582, 142], [120, 1156]],
+  "weka": "3.8.6", "classifier": "j48 "
+}

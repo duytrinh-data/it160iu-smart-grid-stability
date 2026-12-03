@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT160IU Final Report — Smart Grid Stability Prediction</title>
+<style>
+:root{
+  --navy:#0F294A; --teal:#0D9488; --coral:#E76F51; --ink:#1F2937;
+  --muted:#5B6472; --line:#D7DCE3; --tint:#F1F5F9; --off:#F8FAFC;
+}
+*{box-sizing:border-box;}
+html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+body{
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  color:var(--ink); font-size:10pt; line-height:1.5; margin:0;
+  background:#fff;
+}
+@page{ size:A4; margin:15mm 15mm 16mm 15mm; }
+h1,h2,h3,h4{color:var(--navy); line-height:1.25; break-after:avoid;}
+h1{font-size:17pt; margin:0 0 4pt;}
+h2{font-size:13pt; margin:16pt 0 6pt; padding-bottom:3pt; border-bottom:2px solid var(--teal);}
+h3{font-size:11pt; margin:11pt 0 4pt;}
+h4{font-size:10pt; margin:8pt 0 3pt; color:var(--teal);}
+p{margin:0 0 7pt; text-align:justify;}
+a{color:var(--teal); text-decoration:none;}
+ul,ol{margin:0 0 7pt; padding-left:18pt;}
+li{margin:0 0 3pt;}
+small{font-size:8.5pt; color:var(--muted);}
+.titleblock{border:1.5px solid var(--navy); border-radius:6px; padding:14pt 16pt; margin-bottom:12pt; background:var(--off);}
+.titleblock .course{font-size:11pt; font-weight:700; color:var(--teal); letter-spacing:.3px;}
+.titleblock .uni{font-size:10pt; color:var(--muted); margin-bottom:8pt;}
+.titleblock h1{margin:6pt 0 8pt;}
+.titleblock .proj{font-size:11.5pt; font-weight:600; color:var(--navy); margin-bottom:10pt;}
+.roster{width:100%; border-collapse:collapse; margin:6pt 0 8pt; font-size:9pt;}
+.roster th,.roster td{border:1px solid var(--line); padding:4pt 7pt; text-align:left;}
+.roster thead th{background:var(--navy); color:#fff; font-weight:600;}
+.roster tbody tr:nth-child(even){background:var(--tint);}
+.meta-line{font-size:9pt; color:var(--muted); margin-top:6pt;}
+.abstract{background:var(--off); border-left:4px solid var(--teal); padding:9pt 12pt; margin:0 0 10pt; font-size:9.5pt;}
+.abstract h2{margin-top:0; border:none; font-size:11pt;}
+.callout{border:1px solid var(--line); border-left:4px solid var(--coral); background:#FFF7F4;
+  padding:8pt 11pt; margin:8pt 0; border-radius:4px; font-size:9.5pt; break-inside:avoid;}
+.callout.teal{border-left-color:var(--teal); background:#F0FBFA;}
+.callout .lbl{font-weight:700; color:var(--navy);}
+table.data{width:100%; border-collapse:collapse; font-size:8.5pt; margin:6pt 0 9pt;}
+table.data caption{caption-side:top; text-align:left; font-size:9pt; font-weight:700; color:var(--navy); padding-bottom:3pt;}
+table.data th,table.data td{border:1px solid var(--line); padding:3pt 5pt; text-align:center; vertical-align:middle;}
+table.data thead{display:table-header-group;}
+table.data thead th{background:var(--navy); color:#fff; font-weight:600;}
+table.data tbody tr:nth-child(even){background:var(--tint);}
+table.data td.l,table.data th.l{text-align:left;}
+table.data tr{break-inside:avoid;}
+table.data .hi{background:#FFF1EC !important; font-weight:700; color:var(--coral);}
+table.data .best{background:#E9F7F5 !important; font-weight:700; color:#0B6E63;}
+figure{margin:9pt 0; text-align:center; break-inside:avoid;}
+figure img{max-width:100%; height:auto; border:1px solid var(--line); border-radius:4px;}
+figcaption{font-size:8.5pt; color:var(--muted); margin-top:4pt; text-align:justify; padding:0 6pt;}
+figcaption b{color:var(--navy);}
+pre,code{white-space:pre-wrap !important; word-break:break-word !important; overflow-x:visible !important; font-size:8.5pt;}
+pre{font-family:'Consolas','Courier New',monospace; background:var(--off); border:1px solid var(--line);
+  border-radius:4px; padding:8pt 10pt; margin:6pt 0 9pt; line-height:1.4; break-inside:avoid;}
+code{font-family:'Consolas','Courier New',monospace; background:var(--tint); padding:0 2pt; border-radius:3px;}
+pre code{background:none; padding:0;}
+.kpi-row{display:flex; flex-wrap:wrap; gap:6pt; margin:8pt 0;}
+.kpi{flex:1 1 0; min-width:110pt; border:1px solid var(--line); border-top:3px solid var(--teal);
+  border-radius:4px; padding:7pt 9pt; background:var(--off); break-inside:avoid;}
+.kpi .v{font-size:15pt; font-weight:700; color:var(--navy);}
+.kpi .k{font-size:8pt; color:var(--muted); text-transform:uppercase; letter-spacing:.4px;}
+.kpi.coral{border-top-color:var(--coral);}
+.refs{font-size:9pt;}
+.refs li{margin-bottom:5pt;}
+.footer-note{margin-top:14pt; padding-top:6pt; border-top:1px solid var(--line); font-size:8pt; color:var(--muted);}
+.pagebreak{break-before:page;}
+.eq{font-family:'Cambria Math',Georgia,serif; font-style:italic;}
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="course">IT160IU — Principles of Data Mining (Fall 2026)</div>
+  <div class="uni">International University — VNU-HCM (HCMIU)</div>
+  <div class="proj">A Weka-Based Java Framework for Smart Grid Stability Prediction: Leakage-Safe Pre-processing, Classifier &amp; Feature Ablation, Clustering, and Intra-Episode Reaction-Cascade Sequential Pattern Mining</div>
+  <table class="roster">
+    <thead><tr><th>#</th><th class="l">Full name</th><th>Student ID</th></tr></thead>
+    <tbody><tr><td>1</td><td class='l'>Trịnh Đình Duy</td><td>ITDSIU24015</td></tr><tr><td>2</td><td class='l'>Huỳnh Quốc An</td><td>ITDSIU24001</td></tr><tr><td>3</td><td class='l'>Bùi Tuấn Đạt</td><td>ITDSIU24013</td></tr><tr><td>4</td><td class='l'>Lê Hoàng Ngọc Triển</td><td>ITDSIU23025</td></tr></tbody>
+  </table>
+  <div class="meta-line">Instructor: IT160IU Course Instructor · Department of Computer Science &amp; Engineering<br>
+  Dataset: UCI Repository 471 — Electrical Grid Stability Simulated Data (Decentralized Smart Grid Control) ·
+  Framework: Java 17+ / Weka 3.8.6 · Report date: 13 November 2026</div>
+</div>
+
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>This project builds an end-to-end, reproducible <b>Java/Weka 3.8.6</b> data-mining framework that predicts
+the stability of a simulated four-node decentralized smart grid (UCI Dataset 471, <b>N = 10,000</b> episodes).
+A rigorous pre-processing audit exposes two structural traps: the numeric attribute <span class="eq">stab</span>
+is a <b>deterministic target leakage</b> (its sign reproduces the label <span class="eq">stabf</span> on
+10,000/10,000 rows), and the nominal-power group obeys the exact algebraic constraint
+<span class="eq">p<sub>1</sub>+p<sub>2</sub>+p<sub>3</sub>+p<sub>4</sub>=0</span>
+(max residual 5.77e-15), making <span class="eq">p<sub>1</sub></span> perfectly collinear.
+After removing <span class="eq">stab</span> and a stratified 80/20 split, a baseline <b>J48</b> decision tree
+reaches <b>86.1125%</b> 10-fold cross-validation accuracy and <b>86.50%</b> holdout accuracy.
+A pre-registered 18-run classifier × feature-set ablation, followed by a canonical
+<b>FilteredClassifier[Remove(p1..p4) + RandomForest]</b> wrapper, lifts holdout accuracy to
+<b>92.75%</b> (1,855/2,000) — cutting holdout errors from 270 to 145,
+a <b>46.30% relative error reduction</b>. Unsupervised <b>SimpleKMeans</b> clustering with an
+<b>AddCluster</b> augmentation ablation, and an <b>intra-episode reaction-cascade sequential pattern miner</b>
+(<code>seqmine</code>, holdout lift up to 2.46×),
+complement the supervised pipeline. A runtime trade-off analysis identifies RandomForest as the
+accuracy/latency champion. Every figure is traced to a verified JSON run artifact.</p>
+</div>
+
+
+<h2>1. Introduction</h2>
+<p><b>Problem formulation.</b> The Decentralized Smart Grid Control (DSGC) dataset (Arzamasov et al., 2018;
+UCI Repository 471) simulates a four-node star-topology power grid with one producer and three consumers.
+Each episode is described by twelve numeric predictors and a binary stability label. The task is to classify
+whether the grid converges to a stable operating point (<code>stable</code>) or diverges
+(<code>unstable</code>) from the participant reaction times, nominal power injections, and price elasticity
+coefficients — a supervised binary classification problem with a 36.20% / 63.80%
+class imbalance.</p>
+<p><b>Physical domain framing (accurate semantics).</b> The twelve predictors carry precise physical meaning
+that drives every modelling decision in this report:</p>
+<ul>
+<li><span class="eq">tau1..tau4</span> (τ<sub>1</sub>..τ<sub>4</sub>): participant <b>reaction times</b> in seconds [s],
+each uniformly sampled on [0.5, 10]. τ<sub>1</sub> is the producer; τ<sub>2</sub>..τ<sub>4</sub> are consumers.</li>
+<li><span class="eq">p1..p4</span> (p<sub>1</sub>..p<sub>4</sub>): <b>nominal power</b> injections in [s<sup>−2</sup>],
+constrained by exact power conservation <span class="eq">p<sub>1</sub>+p<sub>2</sub>+p<sub>3</sub>+p<sub>4</sub>=0</span>
+(the producer injects, the three consumers draw). Hence p<sub>1</sub> = −(p<sub>2</sub>+p<sub>3</sub>+p<sub>4</sub>)
+is algebraically redundant.</li>
+<li><span class="eq">g1..g4</span> (γ<sub>1</sub>..γ<sub>4</sub>): <b>price elasticity coefficients</b> in [s<sup>−1</sup>],
+uniformly sampled on [0.05, 1.00]. These are <b>explicitly NOT damping coefficients</b>; they quantify how
+strongly each participant adapts its consumption/production to price signals.</li>
+<li><span class="eq">stab</span>: the real part of the dominant system eigenvalue. Its <b>sign deterministically
+encodes the label</b> (stab &gt; 0 ⇔ unstable), so it is a leakage attribute and must be removed before learning.</li>
+<li><span class="eq">stabf</span>: the nominal target <code>{stable, unstable}</code> derived from sign(stab).</li>
+</ul>
+<p><b>Objective.</b> Deliver a leakage-safe, schema-safe, fully reproducible mining framework that (i) audits and
+pre-processes the data, (ii) establishes a strong baseline, (iii) optimizes across algorithms and feature subsets
+with unsupervised and sequential analyses, and (iv) evaluates generalization and operational runtime — matching
+the four-step assignment rubric (4 × 20 points).</p>
+<p><b>End-to-end architecture.</b> A single modular Java class, <code>DmClassifier.java</code>, wraps Weka 3.8.6
+behind six subcommands — <code>preprocess</code>, <code>train</code>, <code>eval</code>, <code>predict</code>,
+<code>cluster</code>, <code>seqmine</code>. Python orchestration scripts (<code>phase1_preprocess.py</code>,
+<code>split_train_test.py</code>, <code>make_feature_variants.py</code>, <code>run_phase3_matrix.py</code>,
+<code>run_phase4_experiments.py</code>, <code>generate_figures.py</code>) drive the Java core, persist every run as
+JSON, and render publication-grade figures. Models are serialized as a binary bundle
+<code>[Classifier, Instances header]</code> so that prediction can reject any misaligned test schema.</p>
+
+<h2>2. Body</h2>
+
+<h3>2.1 Step 1 — Data Pre-processing &amp; Exploratory Analysis (20 pts)</h3>
+<p><b>Data integrity audit.</b> The raw CSV is <b>10,000 × 14</b>
+(12 predictors + <code>stab</code> + <code>stabf</code>). The audit finds
+<b>0 missing values</b> across all columns and <b>0 duplicate rows</b>.
+Predictors are uniformly sampled by design, so extreme values are valid simulation operating points rather than
+measurement errors; all 10,000 rows are retained. Only one IQR-flagged point exists (in <code>p1</code>), which is
+a legitimate boundary operating point and is kept.</p>
+<p><b>Deterministic target leakage proof.</b> A cross-tabulation of <code>sign(stab)</code> against
+<code>stabf</code> shows perfect agreement: <b>stab &gt; 0 ⇔ unstable on 10,000/10,000 rows</b>
+(stable: 3,620 with stab ≤ 0, 0 with stab &gt; 0;
+unstable: 6,380 with stab &gt; 0, 0 with stab ≤ 0).
+Keeping <code>stab</code> would let any learner trivially recover the label. It is therefore removed via the
+Weka <code>Remove</code> filter, leaving 13 columns
+(12 predictors + <code>stabf</code>).</p>
+<p><b>Algebraic collinearity proof.</b> Power conservation is exact to floating-point precision:
+<b>max |p<sub>1</sub>+p<sub>2</sub>+p<sub>3</sub>+p<sub>4</sub>| = 5.77e-15</b> (&lt; 1e−14 on every row).
+Thus p<sub>1</sub> is a perfect linear combination of p<sub>2</sub>..p<sub>4</sub>; the largest absolute pairwise
+predictor correlation is only 0.5846 (the structural p-group correlation),
+with near-zero correlation elsewhere. The point-biserial correlations with the label rank the reaction times
+highest (top-4: tau2, tau4, tau3, tau1), while the p-group is essentially uninformative marginally.</p>
+<p><b>Stratified split &amp; format conversion.</b> A seed-42 stratified 80/20 split yields
+<b>8,000 train / 2,000 test</b> rows, preserving the exact class ratio
+(<b>36.20% stable / 63.80% unstable</b>; train 2,896/5,104, test 724/1,276).
+The clean CSV is converted to ARFF (12 numeric attributes + nominal <code>stabf</code>) for Weka. The majority
+class baseline (ZeroR) is <b>63.80%</b>.</p>
+<figure><img src="figs/fig1_class_balance_and_leakage.png" alt="Figure 1"><figcaption><b>Figure 1.</b> Target class balance (3,620 stable / 6,380 unstable) and the deterministic leakage: the density of <span class='eq'>stab</span> separates perfectly at 0, with sign(stab) reproducing <span class='eq'>stabf</span> on 10,000/10,000 rows. This justifies removing <span class='eq'>stab</span>.</figcaption></figure>
+<figure><img src="figs/fig2_predictor_distributions.png" alt="Figure 2"><figcaption><b>Figure 2.</b> Per-class predictor distributions. Reaction times τ shift markedly between classes (stable episodes have faster reactions), price elasticities γ shift moderately, while nominal powers p overlap almost completely — visual evidence that the p-group carries little marginal signal.</figcaption></figure>
+<figure><img src="figs/fig3_correlation_collinearity.png" alt="Figure 3"><figcaption><b>Figure 3.</b> Pearson correlation heatmap (12 predictors) and the exact power-conservation residual. The p-group shows structural r ≈ −0.58; the histogram of |p<sub>1</sub>+p<sub>2</sub>+p<sub>3</sub>+p<sub>4</sub>| collapses to max 5.77e-15, confirming algebraic collinearity rather than statistical correlation.</figcaption></figure>
+
+
+<h3>2.2 Step 2 — Baseline Weka J48 Classification Framework (20 pts)</h3>
+<p><b>Modular <code>DmClassifier.java</code> architecture.</b> The framework exposes all six subcommands
+(<code>preprocess | train | eval | predict | cluster | seqmine</code>) through a single dispatch switch. Every
+file argument accepts <b>relative or absolute paths</b> via <code>Paths.get(...)</code>, so the same binary runs
+unchanged from the work directory or a submission folder. Models are persisted with
+<code>SerializationHelper.writeAll(path, new Object[]{model, new Instances(train, 0)})</code> — a binary bundle
+of the trained <code>Classifier</code> together with its <b>training header</b>. At prediction time the header is
+compared against the test set with <code>equalHeadersMsg(test)</code>; any mismatch prints
+<code>SCHEMA_MISMATCH:</code> to stderr and exits with <b>code 2</b>, preventing silent feature-misalignment bugs.
+The Step-2 artifact is the binary model <code>DECISIONTREE</code>.</p>
+<p><b>J48 baseline results.</b> The C4.5-style <code>J48</code> tree (Weka 3.8.6) trained on the canonical
+8,000-row 12-feature ARFF gives:</p>
+<div class="kpi-row">
+  <div class="kpi"><div class="v">86.1125%</div><div class="k">10-fold CV accuracy</div></div>
+  <div class="kpi"><div class="v">0.6986</div><div class="k">CV Cohen's Kappa</div></div>
+  <div class="kpi"><div class="v">86.50%</div><div class="k">Holdout (1,730/2,000)</div></div>
+  <div class="kpi coral"><div class="v">11.51 pp</div><div class="k">Overfitting gap</div></div>
+</div>
+<p>The pruned tree has <b>367 leaves / 733 nodes</b>. Its <b>resubstitution</b> (training-set) accuracy is
+<b>97.625%</b>, versus 86.1125% under 10-fold CV — an <b>11.51 percentage-point</b> gap that
+diagnoses substantial overfitting: the deep tree memorizes training noise. The holdout confusion matrix
+([[581, 143], [127, 1149]])
+gives stable recall 80.25% and unstable recall
+90.05%. This honest baseline motivates the feature ablation and ensemble
+optimization in Step 3.</p>
+
+
+<h3>2.3 Step 3 — Multi-Algorithm Optimization, Feature Ablation, Clustering &amp; Sequence Mining (20 pts)</h3>
+<p><b>ZeroR majority baseline.</b> The trivial majority-class learner scores <b>63.80%</b> — the floor any
+useful model must beat.</p>
+<h4>2.3.1 Complete 18-run classifier × feature matrix</h4>
+<p>Six learners (<code>J48</code>, <code>J48 -M 10</code>, <code>NaiveBayes</code>, <code>IBk K=5</code>,
+<code>SMO</code>, <code>RandomForest -I 100 -S 1</code>) are crossed with three feature subsets
+(<code>full [12]</code>, <code>no_p1 [11]</code>, <code>no_p [8]</code>) under one protocol (10-fold CV, seed 1,
+canonical 8,000-row train; holdout 2,000). All 18 cells are reported in Table 1 and Figure 4.</p>
+
+<table class="data">
+<caption>Table 1. Complete 18-run classifier × feature-set matrix (10-fold CV, seed 1; holdout N = 2,000). Green = chosen model.</caption>
+<thead><tr><th class="l">Classifier</th><th>Options</th><th>Feature set</th><th>CV acc %</th><th>Kappa</th><th>ROC AUC</th><th>Holdout %</th><th>CV ms</th></tr></thead>
+<tbody><tr><td class='l'>J48</td><td>—</td><td>full (12)</td><td>86.1125</td><td>0.6986</td><td>0.8532</td><td>86.50</td><td>1,716</td></tr><tr><td class='l'>J48</td><td>—</td><td>no_p1 (11)</td><td>86.4000</td><td>0.7050</td><td>0.8556</td><td>86.45</td><td>1,594</td></tr><tr><td class='l'>J48</td><td>—</td><td>no_p (8)</td><td>87.0250</td><td>0.7185</td><td>0.8654</td><td>86.90</td><td>1,321</td></tr><tr><td class='l'>J48 -M 10</td><td>-M 10</td><td>full (12)</td><td>86.1875</td><td>0.7008</td><td>0.9104</td><td>86.25</td><td>1,622</td></tr><tr><td class='l'>J48 -M 10</td><td>-M 10</td><td>no_p1 (11)</td><td>86.1875</td><td>0.7007</td><td>0.9107</td><td>86.30</td><td>1,518</td></tr><tr><td class='l'>J48 -M 10</td><td>-M 10</td><td>no_p (8)</td><td>86.2625</td><td>0.7023</td><td>0.9114</td><td>86.60</td><td>1,198</td></tr><tr><td class='l'>NaiveBayes</td><td>—</td><td>full (12)</td><td>82.9250</td><td>0.6134</td><td>0.9149</td><td>84.45</td><td>342</td></tr><tr><td class='l'>NaiveBayes</td><td>—</td><td>no_p1 (11)</td><td>83.0000</td><td>0.6154</td><td>0.9150</td><td>84.10</td><td>471</td></tr><tr><td class='l'>NaiveBayes</td><td>—</td><td>no_p (8)</td><td>83.1125</td><td>0.6179</td><td>0.9154</td><td>84.00</td><td>337</td></tr><tr><td class='l'>IBk K=5</td><td>-K 5</td><td>full (12)</td><td>84.3875</td><td>0.6479</td><td>0.9181</td><td>86.35</td><td>5,029</td></tr><tr><td class='l'>IBk K=5</td><td>-K 5</td><td>no_p1 (11)</td><td>84.9875</td><td>0.6623</td><td>0.9219</td><td>85.80</td><td>3,568</td></tr><tr><td class='l'>IBk K=5</td><td>-K 5</td><td>no_p (8)</td><td>89.2250</td><td>0.7612</td><td>0.9567</td><td>89.95</td><td>2,760</td></tr><tr><td class='l'>SMO</td><td>—</td><td>full (12)</td><td>81.3000</td><td>0.5871</td><td>0.7879</td><td>82.25</td><td>20,400</td></tr><tr><td class='l'>SMO</td><td>—</td><td>no_p1 (11)</td><td>81.2875</td><td>0.5869</td><td>0.7878</td><td>82.20</td><td>19,304</td></tr><tr><td class='l'>SMO</td><td>—</td><td>no_p (8)</td><td>81.2625</td><td>0.5865</td><td>0.7877</td><td>82.25</td><td>10,720</td></tr><tr><td class='l'>RandomForest</td><td>-I 100 -S 1</td><td>full (12)</td><td>91.5125</td><td>0.8141</td><td>0.9776</td><td>91.80</td><td>19,893</td></tr><tr><td class='l'>RandomForest</td><td>-I 100 -S 1</td><td>no_p1 (11)</td><td>91.6375</td><td>0.8171</td><td>0.9781</td><td>92.45</td><td>17,765</td></tr><tr class="best"><td class='l'>RandomForest</td><td>-I 100 -S 1</td><td>no_p (8)</td><td>92.1375</td><td>0.8282</td><td>0.9784</td><td>92.75</td><td>16,207</td></tr></tbody>
+</table>
+<figure><img src="figs/fig4_model_accuracy_matrix.png" alt="Figure 4"><figcaption><b>Figure 4.</b> Classifier × feature-set 10-fold CV accuracy. The dashed line is the ZeroR majority baseline (63.80%). RandomForest on no_p (8 features) is the peak; distance-based IBk gains the most from pruning the p-group.</figcaption></figure>
+<p><b>Why pruning p1..p4 helps IBk (+4.84 pp) and RandomForest (+0.62 pp).</b>
+IBk rises from <b>84.39% → 89.22%</b> and RandomForest from
+<b>91.51% → 92.14%</b> when the collinear, near-uninformative p-group is removed.
+For <b>IBk</b>, Euclidean distance is diluted by four redundant power dimensions that add variance but no
+label signal; dropping them sharpens the neighbourhood geometry, so the +4.84 pp gain is largest for the
+distance-based learner. For <b>RandomForest</b>, removing p1..p4 reduces the chance that a random split picks a
+redundant power feature, concentrating splits on the informative τ and γ axes — a smaller but consistent
++0.62 pp gain.</p>
+<p><b>Why SMO plateaus near 81.3%.</b> SMO stays at <b>81.30% /
+81.29% / 81.26%</b> across all three subsets.
+The DSGC stability boundary is a <b>multiplicative, nonlinear function of the τ–γ reaction/elasticity coupling</b>
+(the eigenvalue sign depends on products of reaction delays and elasticities). SMO's default linear/RBF/poly
+hyperplane cannot represent this coupled nonlinear manifold, so feature pruning neither helps nor hurts — the
+model class, not the feature set, is the bottleneck.</p>
+<h4>2.3.2 Canonical RANDOMFOREST wrapper (schema-safe)</h4>
+<p>The selected model is a <b>FilteredClassifier[Remove(p1..p4) + FixedSeedRandomForest(-I 100 -S 1)]</b>.
+The <code>Remove</code> filter is embedded <i>inside</i> the serialized classifier, so the wrapper
+<b>natively accepts the standard 12-feature ARFF</b> at inference time and drops p1..p4 internally — eliminating
+the schema-mismatch bugs that plague external feature dropping. A <code>FixedSeedClassifier</code> delegate hides
+Weka's <code>Randomizable</code> re-seeding so the configured seed (<code>-S 1</code>) is preserved. This wrapper
+achieves <b>92.1375%</b> 10-fold CV and <b>92.75%</b> holdout (<b>1,855/2,000</b>), and is
+persisted as the binary artifact <code>RANDOMFOREST</code>.</p>
+<h4>2.3.3 Unsupervised clustering &amp; cluster-augmented ablation</h4>
+<p><code>SimpleKMeans</code> (k-means++ init, seed 42) is run for K = 2, 3, 4, 6 on both <code>full</code> and
+<code>no_p</code> (Table 2). On the full feature set, purity stays pinned at the <b>~63.8% majority rate</b> for
+K = 2/3/4: because the predictors are <b>uniformly sampled independently of <code>stabf</code></b>, Euclidean
+spherical clusters cannot align with the label — they merely recover the class prior. Only at K = 6 does purity
+edge above parity (66.61%). The <code>AddCluster</code> augmentation ablation
+(Table 3) confirms the cluster feature adds almost nothing: the best lift is a marginal
+<b>+0.24 pp</b> for RandomForest full + K=2
+(91.7500% vs 91.5125%), and most cells are neutral or
+slightly negative. <b>Honest conclusion:</b> Euclidean clustering alone cannot separate a coupled nonlinear
+dynamical manifold; the supervised nonlinear ensemble is what captures the stability boundary.</p>
+
+<table class="data">
+<caption>Table 2. SimpleKMeans (k-means++ init, seed 42) on the 8,000-row train set: SSE, purity &amp; majority-vote accuracy.</caption>
+<thead><tr><th>K</th><th>SSE (full)</th><th>Purity (full)</th><th>Maj-vote (full)</th><th>ms</th><th>SSE (no_p)</th><th>Purity (no_p)</th></tr></thead>
+<tbody><tr><td>K=2</td><td>6960.21</td><td>63.80%</td><td>63.80%</td><td>134</td><td>4823.30</td><td>63.80%</td></tr><tr><td>K=3</td><td>6629.80</td><td>63.80%</td><td>63.80%</td><td>220</td><td>4511.14</td><td>69.23%</td></tr><tr><td>K=4</td><td>6392.89</td><td>63.80%</td><td>63.80%</td><td>362</td><td>4268.29</td><td>69.80%</td></tr><tr><td>K=6</td><td>6017.55</td><td>66.61%</td><td>66.61%</td><td>561</td><td>3923.47</td><td>70.15%</td></tr></tbody>
+</table>
+
+<table class="data">
+<caption>Table 3. Cluster-augmented ablation (AddCluster + 10-fold CV, zero leakage): CV accuracy vs. the same classifier without the cluster feature.</caption>
+<thead><tr><th>Feature set</th><th>Classifier</th><th>Clusters</th><th>Aug CV %</th><th>Base CV %</th><th>Δ pp</th><th>CV ms</th></tr></thead>
+<tbody><tr><td>full (12)</td><td>J48</td><td>K=2</td><td>85.7625</td><td>86.1125</td><td>−0.3500</td><td>2,516</td></tr><tr><td>full (12)</td><td>J48</td><td>K=4</td><td>85.9250</td><td>86.1125</td><td>−0.1875</td><td>3,603</td></tr><tr class="best"><td>full (12)</td><td>RandomForest</td><td>K=2</td><td>91.7500</td><td>91.5125</td><td>+0.2375</td><td>20,502</td></tr><tr><td>full (12)</td><td>RandomForest</td><td>K=4</td><td>91.3625</td><td>91.5125</td><td>−0.1500</td><td>20,659</td></tr><tr><td>no_p (8)</td><td>J48</td><td>K=2</td><td>86.7750</td><td>87.0250</td><td>−0.2500</td><td>1,942</td></tr><tr><td>no_p (8)</td><td>J48</td><td>K=4</td><td>86.9125</td><td>87.0250</td><td>−0.1125</td><td>3,043</td></tr><tr><td>no_p (8)</td><td>RandomForest</td><td>K=2</td><td>92.1000</td><td>92.1375</td><td>−0.0375</td><td>17,525</td></tr><tr><td>no_p (8)</td><td>RandomForest</td><td>K=4</td><td>91.7750</td><td>92.1375</td><td>−0.3625</td><td>18,092</td></tr></tbody>
+</table>
+<h4>2.3.4 Intra-episode reaction-cascade sequential pattern mining (<code>seqmine</code>)</h4>
+<p><b>Transparent formulation.</b> UCI 471 has <b>no wall-clock timestamp column across rows</b>, so genuine
+inter-episode temporal mining is impossible without fabricating data. Instead, each grid episode is transformed
+into a <b>4-step physical reaction cascade</b> ordered by reaction lag: step 0 is the producer
+(τ<sub>1</sub>, γ<sub>1</sub>), and steps 1–3 are consumers 2..4 <b>sorted chronologically by ascending
+τ<sub>(2)</sub> ≤ τ<sub>(3)</sub> ≤ τ<sub>(4)</sub></b>. Items encode quantile bins (Low/Med/High) of τ and
+price-elasticity γ. No fake row timestamps are invented. Mining 532 frequent (closed)
+patterns yields <b>218 rules</b>; Table 4 reports the top 8 with train <i>and</i> holdout
+support/confidence/lift.</p>
+
+<table class="data">
+<caption>Table 4. Top-8 intra-episode reaction-cascade sequential rules (min-support 0.06, min-conf 0.72, max-len 3). P = producer step (τ<sub>1</sub>,γ<sub>1</sub>); C = consumer steps sorted by ascending τ. Train N = 8,000; holdout N = 2,000.</caption>
+<thead><tr><th class="l">Sequential pattern</th><th>Class</th><th>Train supp</th><th>Train conf</th><th>Train lift</th><th>Hold supp</th><th>Hold conf</th><th>Hold lift</th></tr></thead>
+<tbody><tr><td class='l'><code>C_tau=Low -&gt; C_tau=Low -&gt; C_g=Low</code></td><td>stable</td><td>717 (8.96%)</td><td>87.45%</td><td>2.416</td><td>9.00%</td><td>88.33%</td><td>2.440</td></tr><tr><td class='l'><code>P_tau=Low -&gt; C_tau=Low -&gt; C_g=Low</code></td><td>stable</td><td>1,039 (12.99%)</td><td>84.12%</td><td>2.324</td><td>13.85%</td><td>82.67%</td><td>2.284</td></tr><tr><td class='l'><code>C_tau=Low -&gt; C_g=Low -&gt; C_g=Low</code></td><td>stable</td><td>628 (7.85%)</td><td>83.92%</td><td>2.318</td><td>7.25%</td><td>88.97%</td><td>2.458</td></tr><tr><td class='l'><code>P_g=Low -&gt; C_tau=Low -&gt; C_tau=Low</code></td><td>stable</td><td>692 (8.65%)</td><td>83.67%</td><td>2.311</td><td>7.60%</td><td>81.58%</td><td>2.254</td></tr><tr><td class='l'><code>P_tau=Low -&gt; C_g=Low -&gt; C_g=Low</code></td><td>stable</td><td>719 (8.99%)</td><td>82.61%</td><td>2.282</td><td>8.90%</td><td>84.83%</td><td>2.343</td></tr><tr><td class='l'><code>P_tau=Low -&gt; C_tau=Low -&gt; C_tau=Med &amp; C_g=Low</code></td><td>stable</td><td>496 (6.20%)</td><td>81.25%</td><td>2.244</td><td>5.80%</td><td>80.17%</td><td>2.215</td></tr><tr><td class='l'><code>P_g=Low -&gt; C_tau=Low -&gt; C_g=Low</code></td><td>stable</td><td>1,052 (13.15%)</td><td>80.51%</td><td>2.224</td><td>12.50%</td><td>79.20%</td><td>2.188</td></tr><tr><td class='l'><code>P_g=Low -&gt; C_tau=Low -&gt; C_tau=Med &amp; C_g=Low</code></td><td>stable</td><td>493 (6.16%)</td><td>79.92%</td><td>2.208</td><td>5.20%</td><td>78.85%</td><td>2.178</td></tr></tbody>
+</table>
+<p>The strongest rules are all <code>stable</code>-class cascades of <b>Low reaction time + Low price elasticity</b>,
+with holdout lift up to <b>2.46×</b> (e.g. <code>C_tau=Low → C_g=Low → C_g=Low</code>:
+holdout conf 88.97%, lift 2.458).
+This <b>confirms the physical theory</b>: fast producer/consumer reaction times combined with low price elasticity
+consistently precede grid-stability cascades, and the patterns generalize from train to holdout. The miner runs in
+316 ms.</p>
+
+
+<h3>2.4 Step 4 — Model Evaluation, Confusion Matrices &amp; Runtime Trade-off Analysis (20 pts)</h3>
+<figure><img src="figs/fig5_confusion_matrices.png" alt="Figure 5"><figcaption><b>Figure 5.</b> Holdout confusion matrices (N = 2,000). Step-2 DECISIONTREE makes 270 errors; Step-3 RANDOMFOREST makes 145 — a 46.3% relative error reduction, driven mainly by recovering stable episodes (stable recall 80.2% → 88.4%).</figcaption></figure>
+<figure><img src="figs/fig6_accuracy_vs_runtime.png" alt="Figure 6"><figcaption><b>Figure 6.</b> Accuracy vs. 10-fold CV runtime (log scale) on the no_p feature set. RandomForest is the accuracy leader; NaiveBayes is the fastest; SMO is slowest and least accurate. RandomForest combines top accuracy with fast batch inference — the accuracy/latency champion.</figcaption></figure>
+<p><b>Generalization improvement.</b> Holdout errors fall from <b>270 (13.50%)</b> to
+<b>145 (7.25%)</b> — a <b>46.30% relative error reduction</b>. The gain is concentrated on the
+minority <code>stable</code> class: stable recall jumps <b>80.2% → 88.4%</b>, and the
+weighted <b>ROC AUC reaches 0.984</b> (vs 0.867 for the tree). Table 5 gives the full
+class-wise metric comparison; Table 6 places both models in the 8-model holdout suite.</p>
+<table class="data">
+<caption>Table 5. Step-2 DECISIONTREE (J48) vs Step-3 RANDOMFOREST — holdout metrics (N = 2,000).</caption>
+<thead><tr><th class="l">Metric</th><th>DECISIONTREE</th><th>RANDOMFOREST</th></tr></thead>
+<tbody><tr><td class='l'>Holdout accuracy</td><td>86.50%</td><td>92.75%</td></tr><tr><td class='l'>Errors (of 2,000)</td><td>270 (13.50%)</td><td>145 (7.25%)</td></tr><tr><td class='l'>Cohen's Kappa</td><td>0.7063</td><td>0.8420</td></tr><tr><td class='l'>MCC (from confusion matrix)</td><td>0.7064</td><td>0.8422</td></tr><tr><td class='l'>Weighted ROC AUC</td><td>0.8666</td><td>0.9837</td></tr><tr><td class='l'>MAE</td><td>0.1453</td><td>0.1568</td></tr><tr><td class='l'>RMSE</td><td>0.3511</td><td>0.2404</td></tr><tr><td class='l'>Weighted precision</td><td>0.8645</td><td>0.9272</td></tr><tr><td class='l'>Weighted recall</td><td>0.8650</td><td>0.9275</td></tr><tr><td class='l'>Weighted F1</td><td>0.8647</td><td>0.9272</td></tr><tr><td class='l'>Stable precision</td><td>0.8206</td><td>0.9130</td></tr><tr><td class='l'>Stable recall</td><td>80.25%</td><td>88.40%</td></tr><tr><td class='l'>Stable F1</td><td>0.8115</td><td>0.8982</td></tr><tr><td class='l'>Unstable precision</td><td>0.8893</td><td>0.9353</td></tr><tr><td class='l'>Unstable recall</td><td>90.05%</td><td>95.22%</td></tr><tr><td class='l'>Unstable F1</td><td>0.8949</td><td>0.9437</td></tr></tbody>
+</table>
+<table class='data'><caption>DECISIONTREE holdout confusion matrix</caption><thead><tr><th></th><th>Pred stable</th><th>Pred unstable</th></tr></thead><tbody><tr><td class='l'><b>Actual stable</b></td><td>581</td><td>143</td></tr><tr><td class='l'><b>Actual unstable</b></td><td>127</td><td>1149</td></tr></tbody></table>
+<table class='data'><caption>RANDOMFOREST holdout confusion matrix</caption><thead><tr><th></th><th>Pred stable</th><th>Pred unstable</th></tr></thead><tbody><tr><td class='l'><b>Actual stable</b></td><td>640</td><td>84</td></tr><tr><td class='l'><b>Actual unstable</b></td><td>61</td><td>1215</td></tr></tbody></table>
+
+<table class="data">
+<caption>Table 6. Holdout suite (N = 2,000) from holdout_summary.json. Coral = Step-2 baseline; green = Step-3 chosen model.</caption>
+<thead><tr><th class="l">Model</th><th>Feats</th><th>Acc %</th><th>Errors</th><th>Kappa</th><th>Stable recall %</th><th>Predict ms</th></tr></thead>
+<tbody><tr class="hi"><td class='l'>DECISIONTREE</td><td>12</td><td>86.50</td><td>270</td><td>0.7063</td><td>80.25</td><td>9</td></tr><tr><td class='l'>J48_no_p</td><td>8</td><td>86.90</td><td>262</td><td>0.7145</td><td>80.39</td><td>16</td></tr><tr><td class='l'>NaiveBayes_full</td><td>12</td><td>84.45</td><td>311</td><td>0.6481</td><td>68.51</td><td>20</td></tr><tr><td class='l'>NaiveBayes_no_p</td><td>8</td><td>84.00</td><td>320</td><td>0.6369</td><td>67.27</td><td>25</td></tr><tr><td class='l'>IBk_K5_no_p</td><td>8</td><td>89.95</td><td>201</td><td>0.7773</td><td>80.80</td><td>925</td></tr><tr><td class='l'>SMO_no_p</td><td>8</td><td>82.25</td><td>355</td><td>0.6067</td><td>70.17</td><td>16</td></tr><tr><td class='l'>RandomForest_full</td><td>12</td><td>91.80</td><td>164</td><td>0.8204</td><td>86.05</td><td>221</td></tr><tr class="best"><td class='l'>RANDOMFOREST</td><td>8</td><td>92.75</td><td>145</td><td>0.8420</td><td>88.40</td><td>199</td></tr></tbody>
+</table>
+<h4>2.4.1 Runtime trade-off analysis</h4>
+<p>Table 7 contrasts training and inference cost on the no_p feature set. <b>NaiveBayes</b> has the fastest CV
+(~337 ms) but mediocre accuracy. <b>J48</b> trains in ~1.2–1.7 s. <b>IBk</b> has essentially zero train cost
+(fitMs 4) but pays at inference (~925 ms / 2,000 rows in the holdout suite),
+because every query scans the stored neighbourhood. <b>SMO</b> is the slowest to cross-validate
+(~10.7–20.4 s) yet plateaus at ~81.3%. <b>RandomForest</b> has a high CV cost
+(~16.2 s) but <b>fast batch prediction</b> (~106–199 ms / 2,000 rows,
+99.5 ms per 1,000 rows in the holdout suite). Once trained, the forest is cheap to serve at scale —
+making it the <b>accuracy/latency champion</b> for operational grid-stability screening.</p>
+
+<table class="data">
+<caption>Table 7. Runtime analysis (no_p feature set, 8,000 train / 2,000 holdout). cvMs = 10-fold CV; fitMs = single full-train fit; scoreMs = single-fit scoring; predictMs = holdout batch inference; ms/1k = predictMs per 1,000 rows.</caption>
+<thead><tr><th class="l">Classifier</th><th>cvMs</th><th>fitMs</th><th>scoreMs</th><th>predictMs</th><th>ms/1,000 rows</th></tr></thead>
+<tbody><tr><td class='l'>J48</td><td>1,321</td><td>90</td><td>4</td><td>14</td><td>7.0</td></tr><tr><td class='l'>J48 -M 10</td><td>1,198</td><td>83</td><td>6</td><td>15</td><td>7.5</td></tr><tr><td class='l'>NaiveBayes</td><td>337</td><td>8</td><td>14</td><td>21</td><td>10.5</td></tr><tr><td class='l'>IBk K=5</td><td>2,760</td><td>4</td><td>2,832</td><td>833</td><td>416.5</td></tr><tr><td class='l'>SMO</td><td>10,720</td><td>2,676</td><td>11</td><td>16</td><td>8.0</td></tr><tr class="best"><td class='l'>RandomForest</td><td>16,207</td><td>1,872</td><td>650</td><td>106</td><td>53.0</td></tr></tbody>
+</table>
+<div class="callout teal"><span class="lbl">Operational recommendation.</span> Train RandomForest offline
+(10-fold CV ≈ 16.2 s, acceptable for a batch model) and serve it for low-latency batch screening
+(≈ 100 ms / 1,000 episodes). Use NaiveBayes only when training time is the hard constraint and
+~84% accuracy suffices; avoid SMO (slow and least accurate) and IBk for high-throughput inference.</div>
+
+
+<h2 class="pagebreak">3. Conclusions &amp; Limitations</h2>
+<p><b>Engineering takeaways.</b> (1) A leakage audit is non-negotiable: <code>stab</code> perfectly encodes the
+label and would have produced a fraudulent ~100% model. (2) Exact algebraic structure
+(p<sub>1</sub>+p<sub>2</sub>+p<sub>3</sub>+p<sub>4</sub>=0) is stronger than statistical correlation and justifies
+dropping the whole p-group. (3) Embedding <code>Remove</code> inside a <code>FilteredClassifier</code> with a
+serialized training header gives a <b>schema-safe</b> model that accepts the native 12-feature ARFF and rejects
+misaligned inputs with exit code 2. (4) A pre-registered 18-run ablation plus a fixed-seed ensemble delivers a
+defensible, reproducible choice: <b>92.75% holdout, 46.30% error reduction</b> over the J48 baseline.
+(5) Unsupervised clustering and sequential mining add <i>interpretability</i> (reaction-cascade rules with holdout
+lift up to 2.46×) even when they do not beat the supervised ensemble on accuracy.</p>
+<p><b>Domain limitations (honest).</b> The dataset is a <b>synthetic star-topology differential-equation
+simulation</b>, not measurements from a real grid; conclusions transfer to the DSGC model class, not necessarily to
+operational utilities. A non-trivial <b>7.25% boundary residual error</b> remains, concentrated near
+<span class="eq">stab ≈ 0</span> where the eigenvalue sign is numerically delicate and the classes are physically
+ambiguous. The <code>seqmine</code> formulation assumes a <b>reaction-delay ordering</b> (producer first, consumers
+sorted by τ) rather than true wall-clock causality, because UCI 471 lacks timestamps; its rules are physically
+motivated associations, not proven causal sequences. Finally, the uniform independent sampling of predictors limits
+what Euclidean clustering can recover.</p>
+<p><b>Concrete next steps.</b> (i) Calibrate predicted probabilities and add a reject option near the
+<span class="eq">stab ≈ 0</span> boundary to triage ambiguous episodes. (ii) Try gradient-boosted trees and a
+kernel tuned to the multiplicative τ–γ coupling to attack the SMO plateau. (iii) Validate on real PMU/SCADA grid
+telemetry with genuine timestamps to enable true temporal sequence mining. (iv) Explore cost-sensitive learning to
+further raise minority <code>stable</code> recall, which is the operationally critical class.</p>
+
+
+<h2>4. References</h2>
+<ol class="refs">
+<li>Arzamasov, V., Bhm, K., &amp; Jochem, P. (2018). <i>Towards Concise Models of Grid Stability</i>.
+IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids (SmartGridComm).
+UCI Machine Learning Repository, Dataset 471 — Electrical Grid Stability Simulated Data.</li>
+<li>Hall, M., Frank, E., Holmes, G., Pfahringer, B., Reutemann, P., &amp; Witten, I. H. (2009).
+<i>The WEKA Data Mining Software: An Update</i>. SIGKDD Explorations, 11(1), 10–18. (Weka 3.8.6.)</li>
+<li>Witten, I. H., Frank, E., Hall, M. A., &amp; Pal, C. J. (2016). <i>Data Mining: Practical Machine Learning
+Tools and Techniques</i> (4th ed.). Morgan Kaufmann.</li>
+<li>Breiman, L. (2001). <i>Random Forests</i>. Machine Learning, 45(1), 5–32.</li>
+<li>Quinlan, J. R. (1993). <i>C4.5: Programs for Machine Learning</i>. Morgan Kaufmann. (J48 is Weka's C4.5 implementation.)</li>
+<li>Agrawal, R., &amp; Srikant, R. (1995). <i>Mining Sequential Patterns</i>. Proceedings of the 11th International
+Conference on Data Engineering (ICDE), 3–14.</li>
+<li>Pei, J., Han, J., Mortazavi-Asl, B., Pinto, H., Chen, Q., Dayal, U., &amp; Hsu, M.-C. (2001).
+<i>PrefixSpan: Mining Sequential Patterns Efficiently by Prefix-Projected Pattern Growth</i>. ICDE, 215–224.</li>
+</ol>
+
+
+<h2 class="pagebreak">Appendix A. Reproducibility, Submission Structure &amp; CLI Usage</h2>
+<p>The submission folder <code>ITDSIU24015-ITDSIU24001-ITDSIU24013-ITDSIU23025_TrinhDinhDuy-HuynhQuocAn-BuiTuanDat-LeHoangNgocTrien</code>
+contains <code>report.pdf</code> and a self-contained <code>code/</code> tree:</p>
+<pre><code>code/
+  README.md            run.bat (Windows)   run.sh (UNIX, LF-only)   logging.properties
+  java/DmClassifier.java        classes/*.class
+  lib/weka.jar + companion jars
+  models/DECISIONTREE  models/RANDOMFOREST
+  datasets/Data_for_UCI_named.csv  grid_stability_clean.arff
+           grid_stability_train.arff  grid_stability_test.arff
+  python/dm_common.py  phase1_preprocess.py  split_train_test.py
+         make_feature_variants.py  run_phase3_matrix.py
+         run_phase4_experiments.py  generate_figures.py</code></pre>
+<h4>A.1 Compile (from <code>code/</code>)</h4>
+<pre><code># Windows (classpath separator ';')
+javac -encoding UTF-8 -cp "lib/*" -d classes java/DmClassifier.java
+# UNIX (classpath separator ':')
+javac -encoding UTF-8 -cp "lib/*" -d classes java/DmClassifier.java</code></pre>
+<h4>A.2 All six subcommands (relative paths, from <code>code/</code>)</h4>
+<pre><code># 1) preprocess: raw CSV -> clean ARFF (drops leaky stab), prints integrity audit
+java -Djava.util.logging.config.file=logging.properties -cp "classes;lib/*" DmClassifier preprocess \
+     --input datasets/Data_for_UCI_named.csv --clean-arff datasets/grid_stability_clean.arff
+
+# 2) train: fit + serialize [Classifier, header] bundle
+java -Djava.util.logging.config.file=logging.properties -cp "classes;lib/*" DmClassifier train \
+     --algo j48 --train datasets/grid_stability_train.arff --model models/DECISIONTREE
+java -Djava.util.logging.config.file=logging.properties -cp "classes;lib/*" DmClassifier train \
+     --algo rf --opts "-I 100 -S 1" --drop-cols p1,p2,p3,p4 \
+     --train datasets/grid_stability_train.arff --model models/RANDOMFOREST
+
+# 3) eval: 10-fold cross-validation (seed 1)
+java -Djava.util.logging.config.file=logging.properties -cp "classes;lib/*" DmClassifier eval \
+     --algo rf --opts "-I 100 -S 1" --drop-cols p1,p2,p3,p4 \
+     --train datasets/grid_stability_train.arff --folds 10 --seed 1
+
+# 4) predict: load binary model, schema-check, score the 12-feature holdout
+java -Djava.util.logging.config.file=logging.properties -cp "classes;lib/*" DmClassifier predict \
+     --model models/RANDOMFOREST --test datasets/grid_stability_test.arff
+
+# 5) cluster: SimpleKMeans (K=4, seed 42) on no_p
+java -Djava.util.logging.config.file=logging.properties -cp "classes;lib/*" DmClassifier cluster \
+     --data datasets/grid_stability_train.arff --k 4 --seed 42 --drop-cols p1,p2,p3,p4
+
+# 6) seqmine: intra-episode reaction-cascade sequential patterns + holdout validation
+java -Djava.util.logging.config.file=logging.properties -cp "classes;lib/*" DmClassifier seqmine \
+     --train datasets/grid_stability_train.arff --test datasets/grid_stability_test.arff \
+     --bins 3 --min-support 0.06 --min-conf 0.72 --max-len 3</code></pre>
+<h4>A.3 Absolute paths (identical behaviour)</h4>
+<pre><code>java -cp "classes;lib/*" DmClassifier predict \
+     --model "D:/.../code/models/RANDOMFOREST" \
+     --test  "D:/.../code/datasets/grid_stability_test.arff"</code></pre>
+<h4>A.4 Python orchestration (from <code>code/</code>)</h4>
+<pre><code>python python/phase1_preprocess.py        # EDA + clean CSV/ARFF + eda_stats.json
+python python/split_train_test.py         # canonical seed-42 stratified 80/20 split
+python python/make_feature_variants.py    # full / no_p1 / no_p variant ARFFs
+python python/run_phase3_matrix.py        # 18-run matrix + ZeroR + matrix_full.json
+python python/run_phase4_experiments.py   # clustering + seqmine + holdout suite
+python python/generate_figures.py         # fig1..fig6 (300 DPI)
+python python/generate_report.py          # FINAL_REPORT.html -> report.pdf</code></pre>
+<p><small>On UNIX use <code>run.sh</code> (LF line endings, classpath <code>classes:lib/*</code>); on Windows use
+<code>run.bat</code> (classpath <code>classes;lib/*</code>). Both compile the Java core, check preprocess, train and
+evaluate DECISIONTREE and RANDOMFOREST, predict on the 12-feature holdout, and run cluster + seqmine. Passing any
+subcommand to <code>run.bat</code>/<code>run.sh</code> forwards it to <code>DmClassifier</code> for custom commands.</small></p>
+<div class="footer-note">Generated dynamically from verified Phase A JSON artifacts (eda_stats.json, phase2_runs/,
+phase3_runs/matrix_full.json, phase4_runs/clustering_results.json, seqmine_results.json, holdout_summary.json).
+All metrics are reproducible with the fixed seeds (split 42, CV 1, RandomForest -S 1, SimpleKMeans 42).
+IT160IU — Principles of Data Mining (Fall 2026) · International University — VNU-HCM (HCMIU).</div>
+
+</body>
+</html>
